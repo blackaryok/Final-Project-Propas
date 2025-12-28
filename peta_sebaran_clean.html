@@ -1,0 +1,4911 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_c2bd037c9aa8e3456d2b63cca953ded6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+     <div style="position: fixed; bottom: 30px; left: 30px; width: 200px; height: 110px; 
+     border:2px solid grey; z-index:9999; font-size:12px; background-color:white; padding: 10px; border-radius: 5px;">
+     <b>Legenda Cluster:</b><br>
+     <i class="fa fa-coffee" style="color:red"></i> Premium Pusat Kota<br>
+     <i class="fa fa-coffee" style="color:blue"></i> Viral Suburban<br>
+     <i class="fa fa-coffee" style="color:green"></i> Hidden Gems<br>
+     <i class="fa fa-coffee" style="color:purple"></i> Murah Top Rated
+      </div>
+     
+    
+            <div class="folium-map" id="map_c2bd037c9aa8e3456d2b63cca953ded6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_c2bd037c9aa8e3456d2b63cca953ded6 = L.map(
+                "map_c2bd037c9aa8e3456d2b63cca953ded6",
+                {
+                    center: [-6.597629, 106.799568],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9c28ec28c7d2417f06ec73d8b0df5589 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9c28ec28c7d2417f06ec73d8b0df5589.addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var marker_a6b519c3ec3174ed6b8d44712b883c91 = L.marker(
+                [-6.5915131, 106.8080215],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_6947a780d834cad16f4ea9dcd46a37e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4d7f854e56b3acbd1f9d3ff64518078b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_aacb690ed32df1dd10eb97545048d440 = $(`<div id="html_aacb690ed32df1dd10eb97545048d440" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>HAGU Coffee & Space</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_4d7f854e56b3acbd1f9d3ff64518078b.setContent(html_aacb690ed32df1dd10eb97545048d440);
+            
+        
+
+        marker_a6b519c3ec3174ed6b8d44712b883c91.bindPopup(popup_4d7f854e56b3acbd1f9d3ff64518078b)
+        ;
+
+        
+    
+    
+            marker_a6b519c3ec3174ed6b8d44712b883c91.bindTooltip(
+                `<div>
+                     HAGU Coffee & Space (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a6b519c3ec3174ed6b8d44712b883c91.setIcon(icon_6947a780d834cad16f4ea9dcd46a37e3);
+            
+    
+            var marker_0b41ff2341827ad0f697bd9be98cb81b = L.marker(
+                [-6.5993439, 106.8056651],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_7059f5c32508aeead43b5505c62e4e5d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b55265a6e2edd917690b3e38cd3d2192 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a61ed58f899e8b9c3028f345f70be225 = $(`<div id="html_a61ed58f899e8b9c3028f345f70be225" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Third Wave Coffee Co Indonesia</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_b55265a6e2edd917690b3e38cd3d2192.setContent(html_a61ed58f899e8b9c3028f345f70be225);
+            
+        
+
+        marker_0b41ff2341827ad0f697bd9be98cb81b.bindPopup(popup_b55265a6e2edd917690b3e38cd3d2192)
+        ;
+
+        
+    
+    
+            marker_0b41ff2341827ad0f697bd9be98cb81b.bindTooltip(
+                `<div>
+                     Third Wave Coffee Co Indonesia (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0b41ff2341827ad0f697bd9be98cb81b.setIcon(icon_7059f5c32508aeead43b5505c62e4e5d);
+            
+    
+            var marker_6d6b7234294dbd04436cd06a901061dd = L.marker(
+                [-6.5746463, 106.800988],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_a73e117edbade4b494daba697114e73d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0688197200e2a3cc5bddcdb8e6283ef3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a82adca1d7fdb50d70e925f94865afee = $(`<div id="html_a82adca1d7fdb50d70e925f94865afee" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>COFFEERIGHT - A. YANI BOGOR</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-75K     </div>     </div>`)[0];
+                popup_0688197200e2a3cc5bddcdb8e6283ef3.setContent(html_a82adca1d7fdb50d70e925f94865afee);
+            
+        
+
+        marker_6d6b7234294dbd04436cd06a901061dd.bindPopup(popup_0688197200e2a3cc5bddcdb8e6283ef3)
+        ;
+
+        
+    
+    
+            marker_6d6b7234294dbd04436cd06a901061dd.bindTooltip(
+                `<div>
+                     COFFEERIGHT - A. YANI BOGOR (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6d6b7234294dbd04436cd06a901061dd.setIcon(icon_a73e117edbade4b494daba697114e73d);
+            
+    
+            var marker_fded8a95fd7dd7ffbfb160fda0189b09 = L.marker(
+                [-6.5932014, 106.8030081],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3889c3276625e15e9bdcb2f4f849c9ed = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_929b9453aa538c1b279d7791b89f6dea = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c6b6d381f5834f41dfaa3587970ec63f = $(`<div id="html_c6b6d381f5834f41dfaa3587970ec63f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>MARACA BOOKS AND COFFEE</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_929b9453aa538c1b279d7791b89f6dea.setContent(html_c6b6d381f5834f41dfaa3587970ec63f);
+            
+        
+
+        marker_fded8a95fd7dd7ffbfb160fda0189b09.bindPopup(popup_929b9453aa538c1b279d7791b89f6dea)
+        ;
+
+        
+    
+    
+            marker_fded8a95fd7dd7ffbfb160fda0189b09.bindTooltip(
+                `<div>
+                     MARACA BOOKS AND COFFEE (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fded8a95fd7dd7ffbfb160fda0189b09.setIcon(icon_3889c3276625e15e9bdcb2f4f849c9ed);
+            
+    
+            var marker_ba1e140fc265216c67cc406c72c1d116 = L.marker(
+                [-6.611064, 106.8142145],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_ac94ef50fa2bd0990ff4a2e3420e5c05 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bdf0948e21bcb14b12509055ade3f43c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f6c0cd346b15d54f2cf96e311c2a18ae = $(`<div id="html_f6c0cd346b15d54f2cf96e311c2a18ae" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Tanmu Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_bdf0948e21bcb14b12509055ade3f43c.setContent(html_f6c0cd346b15d54f2cf96e311c2a18ae);
+            
+        
+
+        marker_ba1e140fc265216c67cc406c72c1d116.bindPopup(popup_bdf0948e21bcb14b12509055ade3f43c)
+        ;
+
+        
+    
+    
+            marker_ba1e140fc265216c67cc406c72c1d116.bindTooltip(
+                `<div>
+                     Tanmu Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ba1e140fc265216c67cc406c72c1d116.setIcon(icon_ac94ef50fa2bd0990ff4a2e3420e5c05);
+            
+    
+            var marker_23dc4c2dbfac66a6754a4845b3bd4502 = L.marker(
+                [-6.6108598, 106.8199169],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5b8a4586bf4c45bcd8a3b9615cd2c60a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1df52791b36db324197495b85fd48c1f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_789e51914e77f460a54d9c1c6d3d8cc3 = $(`<div id="html_789e51914e77f460a54d9c1c6d3d8cc3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Cabin Coffee Bogor</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_1df52791b36db324197495b85fd48c1f.setContent(html_789e51914e77f460a54d9c1c6d3d8cc3);
+            
+        
+
+        marker_23dc4c2dbfac66a6754a4845b3bd4502.bindPopup(popup_1df52791b36db324197495b85fd48c1f)
+        ;
+
+        
+    
+    
+            marker_23dc4c2dbfac66a6754a4845b3bd4502.bindTooltip(
+                `<div>
+                     Cabin Coffee Bogor (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_23dc4c2dbfac66a6754a4845b3bd4502.setIcon(icon_5b8a4586bf4c45bcd8a3b9615cd2c60a);
+            
+    
+            var marker_162d8b7fe9dc1ff3b1e98282e53eb80d = L.marker(
+                [-6.5948743, 106.8062927],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_7e910e1836b928d24364a17ef4f573bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e7dd1c3a3b92797d84f6f0600c99e0d7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0774e6fb10464e4274c6888c6f8d39a2 = $(`<div id="html_0774e6fb10464e4274c6888c6f8d39a2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopitagram - Malabar</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_e7dd1c3a3b92797d84f6f0600c99e0d7.setContent(html_0774e6fb10464e4274c6888c6f8d39a2);
+            
+        
+
+        marker_162d8b7fe9dc1ff3b1e98282e53eb80d.bindPopup(popup_e7dd1c3a3b92797d84f6f0600c99e0d7)
+        ;
+
+        
+    
+    
+            marker_162d8b7fe9dc1ff3b1e98282e53eb80d.bindTooltip(
+                `<div>
+                     Kopitagram - Malabar (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_162d8b7fe9dc1ff3b1e98282e53eb80d.setIcon(icon_7e910e1836b928d24364a17ef4f573bc);
+            
+    
+            var marker_7ad396d4f0cc8e3565407a15499694fc = L.marker(
+                [-6.6007363, 106.7922251],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5d9649210fabe5cda97087833ed5f07b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_622461ea2eff15b59f0d6e4914d6f290 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0865fa9b4cbaa44c2dedb9c1b55234c8 = $(`<div id="html_0865fa9b4cbaa44c2dedb9c1b55234c8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>KOBA Coffee.id</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_622461ea2eff15b59f0d6e4914d6f290.setContent(html_0865fa9b4cbaa44c2dedb9c1b55234c8);
+            
+        
+
+        marker_7ad396d4f0cc8e3565407a15499694fc.bindPopup(popup_622461ea2eff15b59f0d6e4914d6f290)
+        ;
+
+        
+    
+    
+            marker_7ad396d4f0cc8e3565407a15499694fc.bindTooltip(
+                `<div>
+                     KOBA Coffee.id (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7ad396d4f0cc8e3565407a15499694fc.setIcon(icon_5d9649210fabe5cda97087833ed5f07b);
+            
+    
+            var marker_c91ee69c1a304b374169184d73b42a6a = L.marker(
+                [-6.5892521, 106.7853718],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_504a06f06df2fb5fa4b694719c32a3e6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_126b4e1a651a004023a2a3d309e4506c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_65c91bb460be2f6b8a03b2ae7674f44c = $(`<div id="html_65c91bb460be2f6b8a03b2ae7674f44c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>FOUR CORNERS - Coffee Shop Bogor</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_126b4e1a651a004023a2a3d309e4506c.setContent(html_65c91bb460be2f6b8a03b2ae7674f44c);
+            
+        
+
+        marker_c91ee69c1a304b374169184d73b42a6a.bindPopup(popup_126b4e1a651a004023a2a3d309e4506c)
+        ;
+
+        
+    
+    
+            marker_c91ee69c1a304b374169184d73b42a6a.bindTooltip(
+                `<div>
+                     FOUR CORNERS - Coffee Shop Bogor (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c91ee69c1a304b374169184d73b42a6a.setIcon(icon_504a06f06df2fb5fa4b694719c32a3e6);
+            
+    
+            var marker_18be2571776d7834b99fa8330a32c4ca = L.marker(
+                [-6.5744574, 106.8178475],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f066ed6c9dca29fd6fc596362317ef96 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_407871c465136195aa1657fb1adf1362 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d4511790dae0cc705e131f7fa566058f = $(`<div id="html_d4511790dae0cc705e131f7fa566058f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>HAFA Coffee & Kitchen</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-75K     </div>     </div>`)[0];
+                popup_407871c465136195aa1657fb1adf1362.setContent(html_d4511790dae0cc705e131f7fa566058f);
+            
+        
+
+        marker_18be2571776d7834b99fa8330a32c4ca.bindPopup(popup_407871c465136195aa1657fb1adf1362)
+        ;
+
+        
+    
+    
+            marker_18be2571776d7834b99fa8330a32c4ca.bindTooltip(
+                `<div>
+                     HAFA Coffee & Kitchen (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_18be2571776d7834b99fa8330a32c4ca.setIcon(icon_f066ed6c9dca29fd6fc596362317ef96);
+            
+    
+            var marker_1ab7b46101bfb9b0ec26fd290cbd71fb = L.marker(
+                [-6.575703, 106.8000686],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_9e983d82bc20d546cc48dccc325f5cf5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_85acde33654ae3d5a5a9752f180fc8a9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f0d684b51c829dcd58bd578dcd2c5a54 = $(`<div id="html_f0d684b51c829dcd58bd578dcd2c5a54" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Anami Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_85acde33654ae3d5a5a9752f180fc8a9.setContent(html_f0d684b51c829dcd58bd578dcd2c5a54);
+            
+        
+
+        marker_1ab7b46101bfb9b0ec26fd290cbd71fb.bindPopup(popup_85acde33654ae3d5a5a9752f180fc8a9)
+        ;
+
+        
+    
+    
+            marker_1ab7b46101bfb9b0ec26fd290cbd71fb.bindTooltip(
+                `<div>
+                     Anami Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1ab7b46101bfb9b0ec26fd290cbd71fb.setIcon(icon_9e983d82bc20d546cc48dccc325f5cf5);
+            
+    
+            var marker_bc9b4a5700dcfbcc022e232d58e65bfe = L.marker(
+                [-6.6043804, 106.8102878],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f7f4cc5b926518f94af15bd7f22b8914 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_284202ff19de6d1def7fb473c2bc25b2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_36b62cf342f9a0ba3e3aaba303454e0b = $(`<div id="html_36b62cf342f9a0ba3e3aaba303454e0b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Awal Mula Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_284202ff19de6d1def7fb473c2bc25b2.setContent(html_36b62cf342f9a0ba3e3aaba303454e0b);
+            
+        
+
+        marker_bc9b4a5700dcfbcc022e232d58e65bfe.bindPopup(popup_284202ff19de6d1def7fb473c2bc25b2)
+        ;
+
+        
+    
+    
+            marker_bc9b4a5700dcfbcc022e232d58e65bfe.bindTooltip(
+                `<div>
+                     Awal Mula Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bc9b4a5700dcfbcc022e232d58e65bfe.setIcon(icon_f7f4cc5b926518f94af15bd7f22b8914);
+            
+    
+            var marker_d14b1fdb250e04fdd88c06cec6085378 = L.marker(
+                [-6.6055017, 106.810707],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_fcd0cde8f9b5837da9c2a87abe62cd98 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_51db9a3c32911c0291746e36d1d13d8c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_50997fc2e9af53cef2e4f115f4ee4b48 = $(`<div id="html_50997fc2e9af53cef2e4f115f4ee4b48" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>POPOLO Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_51db9a3c32911c0291746e36d1d13d8c.setContent(html_50997fc2e9af53cef2e4f115f4ee4b48);
+            
+        
+
+        marker_d14b1fdb250e04fdd88c06cec6085378.bindPopup(popup_51db9a3c32911c0291746e36d1d13d8c)
+        ;
+
+        
+    
+    
+            marker_d14b1fdb250e04fdd88c06cec6085378.bindTooltip(
+                `<div>
+                     POPOLO Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d14b1fdb250e04fdd88c06cec6085378.setIcon(icon_fcd0cde8f9b5837da9c2a87abe62cd98);
+            
+    
+            var marker_b106e579238e15a4d145549554e8662b = L.marker(
+                [-6.5924597, 106.816228],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_c1b85b7333e8c4090a3c449ba28c5425 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_de61db21d13124c72b34eabf89dbc1e5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0eea410b4e5acb199c8ffb4e491d054e = $(`<div id="html_0eea410b4e5acb199c8ffb4e491d054e" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Agreya Coffee - Bogor</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 50-100K     </div>     </div>`)[0];
+                popup_de61db21d13124c72b34eabf89dbc1e5.setContent(html_0eea410b4e5acb199c8ffb4e491d054e);
+            
+        
+
+        marker_b106e579238e15a4d145549554e8662b.bindPopup(popup_de61db21d13124c72b34eabf89dbc1e5)
+        ;
+
+        
+    
+    
+            marker_b106e579238e15a4d145549554e8662b.bindTooltip(
+                `<div>
+                     Agreya Coffee - Bogor (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b106e579238e15a4d145549554e8662b.setIcon(icon_c1b85b7333e8c4090a3c449ba28c5425);
+            
+    
+            var marker_5f2325240f2f78a11b513add6d27fd15 = L.marker(
+                [-6.5702616, 106.8034132],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_04de73ceec245d69fc9214119d4df808 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fe5f6c4000836de2b1e91a2990c585d0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c6be7972cc8bc7059010322b0c52e3fb = $(`<div id="html_c6be7972cc8bc7059010322b0c52e3fb" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Lorong Temu Coffee & Eatery</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_fe5f6c4000836de2b1e91a2990c585d0.setContent(html_c6be7972cc8bc7059010322b0c52e3fb);
+            
+        
+
+        marker_5f2325240f2f78a11b513add6d27fd15.bindPopup(popup_fe5f6c4000836de2b1e91a2990c585d0)
+        ;
+
+        
+    
+    
+            marker_5f2325240f2f78a11b513add6d27fd15.bindTooltip(
+                `<div>
+                     Lorong Temu Coffee & Eatery (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5f2325240f2f78a11b513add6d27fd15.setIcon(icon_04de73ceec245d69fc9214119d4df808);
+            
+    
+            var marker_e5b5713aeadeeca2b2f643061afb1abd = L.marker(
+                [-6.584385, 106.7878394],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_92f56ccb4c200534cc97b6499181f57d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_627735b052c302bee385ffddb7b4f522 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_00515ae42ec1968e1298aa48c5b8fd1c = $(`<div id="html_00515ae42ec1968e1298aa48c5b8fd1c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>The Gade Coffee & Gold Bogor</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_627735b052c302bee385ffddb7b4f522.setContent(html_00515ae42ec1968e1298aa48c5b8fd1c);
+            
+        
+
+        marker_e5b5713aeadeeca2b2f643061afb1abd.bindPopup(popup_627735b052c302bee385ffddb7b4f522)
+        ;
+
+        
+    
+    
+            marker_e5b5713aeadeeca2b2f643061afb1abd.bindTooltip(
+                `<div>
+                     The Gade Coffee & Gold Bogor (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e5b5713aeadeeca2b2f643061afb1abd.setIcon(icon_92f56ccb4c200534cc97b6499181f57d);
+            
+    
+            var marker_cb2bd7dd70d2df7a0c521317a0e1cdfb = L.marker(
+                [-6.5921575, 106.8022838],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_18bb01cda7c42eef600bbc35c7515289 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e2bc35c0e15434466dea6661cba7dd4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b331e018b941f0972f8fbebb8804ba61 = $(`<div id="html_b331e018b941f0972f8fbebb8804ba61" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Baked & Brewed Coffee and Kitchen</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_0e2bc35c0e15434466dea6661cba7dd4.setContent(html_b331e018b941f0972f8fbebb8804ba61);
+            
+        
+
+        marker_cb2bd7dd70d2df7a0c521317a0e1cdfb.bindPopup(popup_0e2bc35c0e15434466dea6661cba7dd4)
+        ;
+
+        
+    
+    
+            marker_cb2bd7dd70d2df7a0c521317a0e1cdfb.bindTooltip(
+                `<div>
+                     Baked & Brewed Coffee and Kitchen (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cb2bd7dd70d2df7a0c521317a0e1cdfb.setIcon(icon_18bb01cda7c42eef600bbc35c7515289);
+            
+    
+            var marker_4bc406742bf491815c68112d5d01c194 = L.marker(
+                [-6.5913578, 106.8074248],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_19187704d2e0e718809904fb2e3d8bcd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_738c572a8c176925a517e53f95ef3101 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c02b69d9800634a9f860da34a5087b28 = $(`<div id="html_c02b69d9800634a9f860da34a5087b28" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Rumah Seduh Coffee and Kitchen</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_738c572a8c176925a517e53f95ef3101.setContent(html_c02b69d9800634a9f860da34a5087b28);
+            
+        
+
+        marker_4bc406742bf491815c68112d5d01c194.bindPopup(popup_738c572a8c176925a517e53f95ef3101)
+        ;
+
+        
+    
+    
+            marker_4bc406742bf491815c68112d5d01c194.bindTooltip(
+                `<div>
+                     Rumah Seduh Coffee and Kitchen (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4bc406742bf491815c68112d5d01c194.setIcon(icon_19187704d2e0e718809904fb2e3d8bcd);
+            
+    
+            var marker_33dc481423168e1da1cdd04b46440682 = L.marker(
+                [-6.5996647, 106.8178428],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_8216deb9ef311b1c73c96eea48cc9384 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ddaede6380a58bb39a27a5a4f1346a73 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_36996734e89d164ef8c9d7f8246453af = $(`<div id="html_36996734e89d164ef8c9d7f8246453af" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kedai Kopi Handoko</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_ddaede6380a58bb39a27a5a4f1346a73.setContent(html_36996734e89d164ef8c9d7f8246453af);
+            
+        
+
+        marker_33dc481423168e1da1cdd04b46440682.bindPopup(popup_ddaede6380a58bb39a27a5a4f1346a73)
+        ;
+
+        
+    
+    
+            marker_33dc481423168e1da1cdd04b46440682.bindTooltip(
+                `<div>
+                     Kedai Kopi Handoko (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_33dc481423168e1da1cdd04b46440682.setIcon(icon_8216deb9ef311b1c73c96eea48cc9384);
+            
+    
+            var marker_f313327274484556980f6a0a1800c643 = L.marker(
+                [-6.609612, 106.8130402],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_4b85b271696dc66451623d8c59b97e0c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f6d14cf598c972ec4501442314309ee1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ce5d2f0cd247b0862b65425701f9417c = $(`<div id="html_ce5d2f0cd247b0862b65425701f9417c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Nako & Warung Nako Padjajaran</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_f6d14cf598c972ec4501442314309ee1.setContent(html_ce5d2f0cd247b0862b65425701f9417c);
+            
+        
+
+        marker_f313327274484556980f6a0a1800c643.bindPopup(popup_f6d14cf598c972ec4501442314309ee1)
+        ;
+
+        
+    
+    
+            marker_f313327274484556980f6a0a1800c643.bindTooltip(
+                `<div>
+                     Kopi Nako & Warung Nako Padjajaran (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f313327274484556980f6a0a1800c643.setIcon(icon_4b85b271696dc66451623d8c59b97e0c);
+            
+    
+            var marker_0400a0ea9bd948134fde94d273668fa1 = L.marker(
+                [-6.5920881, 106.7880895],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_53875ddbc19bada69807198f590d78b4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69132ea7580482cd165265773541430c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_794fd90a563e54f1f341e514bc8b8891 = $(`<div id="html_794fd90a563e54f1f341e514bc8b8891" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>shu coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_69132ea7580482cd165265773541430c.setContent(html_794fd90a563e54f1f341e514bc8b8891);
+            
+        
+
+        marker_0400a0ea9bd948134fde94d273668fa1.bindPopup(popup_69132ea7580482cd165265773541430c)
+        ;
+
+        
+    
+    
+            marker_0400a0ea9bd948134fde94d273668fa1.bindTooltip(
+                `<div>
+                     shu coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0400a0ea9bd948134fde94d273668fa1.setIcon(icon_53875ddbc19bada69807198f590d78b4);
+            
+    
+            var marker_687f45e570878cfee2d448f840f0e1df = L.marker(
+                [-6.5976351, 106.8189419],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_2f1d1d443d54bebbc414e931c041de35 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3fc7d08a4d114324040dbe0185b96cac = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_76dcb7c2ff04e929284b30352d0c3436 = $(`<div id="html_76dcb7c2ff04e929284b30352d0c3436" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Tsuin Bogor Raya at Padi Space</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_3fc7d08a4d114324040dbe0185b96cac.setContent(html_76dcb7c2ff04e929284b30352d0c3436);
+            
+        
+
+        marker_687f45e570878cfee2d448f840f0e1df.bindPopup(popup_3fc7d08a4d114324040dbe0185b96cac)
+        ;
+
+        
+    
+    
+            marker_687f45e570878cfee2d448f840f0e1df.bindTooltip(
+                `<div>
+                     Tsuin Bogor Raya at Padi Space (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_687f45e570878cfee2d448f840f0e1df.setIcon(icon_2f1d1d443d54bebbc414e931c041de35);
+            
+    
+            var marker_cb5c8c2c8477ccd4dbde6667e3ecaaab = L.marker(
+                [-6.5724473, 106.742097],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_d035a0d5f670cfe2bef203a4473d36b5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b9c2de69d11f631031e8e01b3db6b327 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e54fd1f3d4cf88a9133872f442a22897 = $(`<div id="html_e54fd1f3d4cf88a9133872f442a22897" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>LATERRA CAFE</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.4 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_b9c2de69d11f631031e8e01b3db6b327.setContent(html_e54fd1f3d4cf88a9133872f442a22897);
+            
+        
+
+        marker_cb5c8c2c8477ccd4dbde6667e3ecaaab.bindPopup(popup_b9c2de69d11f631031e8e01b3db6b327)
+        ;
+
+        
+    
+    
+            marker_cb5c8c2c8477ccd4dbde6667e3ecaaab.bindTooltip(
+                `<div>
+                     LATERRA CAFE (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cb5c8c2c8477ccd4dbde6667e3ecaaab.setIcon(icon_d035a0d5f670cfe2bef203a4473d36b5);
+            
+    
+            var marker_1c952635e3e345eaa7c81f07940d3709 = L.marker(
+                [-6.5895609, 106.802522],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_088bbd170813e06f6e43d1f765f4d09d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8b4b0f0528690e489a8d1c499aa97adc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_52b38be7f3e6282d4076062004a3d1db = $(`<div id="html_52b38be7f3e6282d4076062004a3d1db" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Dimitree Cafe</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> nan     </div>     </div>`)[0];
+                popup_8b4b0f0528690e489a8d1c499aa97adc.setContent(html_52b38be7f3e6282d4076062004a3d1db);
+            
+        
+
+        marker_1c952635e3e345eaa7c81f07940d3709.bindPopup(popup_8b4b0f0528690e489a8d1c499aa97adc)
+        ;
+
+        
+    
+    
+            marker_1c952635e3e345eaa7c81f07940d3709.bindTooltip(
+                `<div>
+                     Dimitree Cafe (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1c952635e3e345eaa7c81f07940d3709.setIcon(icon_088bbd170813e06f6e43d1f765f4d09d);
+            
+    
+            var marker_36d76b5d61d9b7ac14241898400be168 = L.marker(
+                [-6.6117969, 106.8143544],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_7758e93f5b4f7594b6266a8b31d19fb9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0c08d45dfee8d9c3af6deebab204efa6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9711be5d876d76cd4bf542c1c32e58de = $(`<div id="html_9711be5d876d76cd4bf542c1c32e58de" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Miru Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-75K     </div>     </div>`)[0];
+                popup_0c08d45dfee8d9c3af6deebab204efa6.setContent(html_9711be5d876d76cd4bf542c1c32e58de);
+            
+        
+
+        marker_36d76b5d61d9b7ac14241898400be168.bindPopup(popup_0c08d45dfee8d9c3af6deebab204efa6)
+        ;
+
+        
+    
+    
+            marker_36d76b5d61d9b7ac14241898400be168.bindTooltip(
+                `<div>
+                     Miru Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_36d76b5d61d9b7ac14241898400be168.setIcon(icon_7758e93f5b4f7594b6266a8b31d19fb9);
+            
+    
+            var marker_41212796f3ff6d386f321c1c7751dc79 = L.marker(
+                [-6.5822142, 106.7880193],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_fc8518258984c4138abaa66df884eef7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1fb879868b37c5d0be73c41488776bc4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eeb2245b7756318874171df86024b50f = $(`<div id="html_eeb2245b7756318874171df86024b50f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>MODESTO Coffee & Tea</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_1fb879868b37c5d0be73c41488776bc4.setContent(html_eeb2245b7756318874171df86024b50f);
+            
+        
+
+        marker_41212796f3ff6d386f321c1c7751dc79.bindPopup(popup_1fb879868b37c5d0be73c41488776bc4)
+        ;
+
+        
+    
+    
+            marker_41212796f3ff6d386f321c1c7751dc79.bindTooltip(
+                `<div>
+                     MODESTO Coffee & Tea (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_41212796f3ff6d386f321c1c7751dc79.setIcon(icon_fc8518258984c4138abaa66df884eef7);
+            
+    
+            var marker_9e4800649975fe323ea5349170eb30c0 = L.marker(
+                [-6.6073095, 106.8016274],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_33da9671f414c623ae9089f060ca4cc0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7a1579cce0432e3b86c6d49f9e5cce35 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3f489c3188a5e173a28f6b66dfbc7cb0 = $(`<div id="html_3f489c3188a5e173a28f6b66dfbc7cb0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Fanaticoffee - Coffeetaria</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_7a1579cce0432e3b86c6d49f9e5cce35.setContent(html_3f489c3188a5e173a28f6b66dfbc7cb0);
+            
+        
+
+        marker_9e4800649975fe323ea5349170eb30c0.bindPopup(popup_7a1579cce0432e3b86c6d49f9e5cce35)
+        ;
+
+        
+    
+    
+            marker_9e4800649975fe323ea5349170eb30c0.bindTooltip(
+                `<div>
+                     Fanaticoffee - Coffeetaria (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9e4800649975fe323ea5349170eb30c0.setIcon(icon_33da9671f414c623ae9089f060ca4cc0);
+            
+    
+            var marker_575eedefc8458755e66cc45fe9215f67 = L.marker(
+                [-6.5887213, 106.8046859],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_0d73318a934952b7d1e71cec0bd62bc8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e9b42cd3ae475f20cf03b71243834f4 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c0f02a724cdd2038d6ab18a627a1a548 = $(`<div id="html_c0f02a724cdd2038d6ab18a627a1a548" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>KOPI TUGOH SIGNATURE</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 50-100K     </div>     </div>`)[0];
+                popup_9e9b42cd3ae475f20cf03b71243834f4.setContent(html_c0f02a724cdd2038d6ab18a627a1a548);
+            
+        
+
+        marker_575eedefc8458755e66cc45fe9215f67.bindPopup(popup_9e9b42cd3ae475f20cf03b71243834f4)
+        ;
+
+        
+    
+    
+            marker_575eedefc8458755e66cc45fe9215f67.bindTooltip(
+                `<div>
+                     KOPI TUGOH SIGNATURE (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_575eedefc8458755e66cc45fe9215f67.setIcon(icon_0d73318a934952b7d1e71cec0bd62bc8);
+            
+    
+            var marker_899326ef75b32583259916af17a24127 = L.marker(
+                [-6.6097913, 106.8131365],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_17284a703a9114eba767290b326da0d1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0077518d16509b577dda48fd5b8d2201 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6f82a81264c62eac65583e1d0bb2a4a8 = $(`<div id="html_6f82a81264c62eac65583e1d0bb2a4a8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>TR Coffee</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_0077518d16509b577dda48fd5b8d2201.setContent(html_6f82a81264c62eac65583e1d0bb2a4a8);
+            
+        
+
+        marker_899326ef75b32583259916af17a24127.bindPopup(popup_0077518d16509b577dda48fd5b8d2201)
+        ;
+
+        
+    
+    
+            marker_899326ef75b32583259916af17a24127.bindTooltip(
+                `<div>
+                     TR Coffee (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_899326ef75b32583259916af17a24127.setIcon(icon_17284a703a9114eba767290b326da0d1);
+            
+    
+            var marker_b70b32da2ed7a8b88849cbd26310c2a5 = L.marker(
+                [-6.5870134, 106.8165136],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_29b7e739cf85f21cff398feec0b16fef = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9153f77dcbb5b75162d19c80ed324e86 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6c6ffe7fcdd281577f867c4dc8bfb44b = $(`<div id="html_6c6ffe7fcdd281577f867c4dc8bfb44b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>TOMORO COFFEE - Pandu Raya Bogor</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_9153f77dcbb5b75162d19c80ed324e86.setContent(html_6c6ffe7fcdd281577f867c4dc8bfb44b);
+            
+        
+
+        marker_b70b32da2ed7a8b88849cbd26310c2a5.bindPopup(popup_9153f77dcbb5b75162d19c80ed324e86)
+        ;
+
+        
+    
+    
+            marker_b70b32da2ed7a8b88849cbd26310c2a5.bindTooltip(
+                `<div>
+                     TOMORO COFFEE - Pandu Raya Bogor (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b70b32da2ed7a8b88849cbd26310c2a5.setIcon(icon_29b7e739cf85f21cff398feec0b16fef);
+            
+    
+            var marker_dac8de8358722945e46e1f86b6badf18 = L.marker(
+                [-6.5753676, 106.8644623],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_995be499ca18da23c76fbc3f732e1ba8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fd8bc31b7c5b81de6a94369ff6f6407e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_95795b6c800b9fc2e873dc87e919ea40 = $(`<div id="html_95795b6c800b9fc2e873dc87e919ea40" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Anthology Coffee And Tea</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_fd8bc31b7c5b81de6a94369ff6f6407e.setContent(html_95795b6c800b9fc2e873dc87e919ea40);
+            
+        
+
+        marker_dac8de8358722945e46e1f86b6badf18.bindPopup(popup_fd8bc31b7c5b81de6a94369ff6f6407e)
+        ;
+
+        
+    
+    
+            marker_dac8de8358722945e46e1f86b6badf18.bindTooltip(
+                `<div>
+                     Anthology Coffee And Tea (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dac8de8358722945e46e1f86b6badf18.setIcon(icon_995be499ca18da23c76fbc3f732e1ba8);
+            
+    
+            var marker_43b6454f494626099809fb212af80e92 = L.marker(
+                [-6.5850479, 106.804463],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_6e3b909371b433b589bfd1474f5d570c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e85f9e5c543022b2fefeb7c47284b8db = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0cb34fe0ac08c7dd1393471ad7f6714a = $(`<div id="html_0cb34fe0ac08c7dd1393471ad7f6714a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Volcan Coffee & Space</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_e85f9e5c543022b2fefeb7c47284b8db.setContent(html_0cb34fe0ac08c7dd1393471ad7f6714a);
+            
+        
+
+        marker_43b6454f494626099809fb212af80e92.bindPopup(popup_e85f9e5c543022b2fefeb7c47284b8db)
+        ;
+
+        
+    
+    
+            marker_43b6454f494626099809fb212af80e92.bindTooltip(
+                `<div>
+                     Volcan Coffee & Space (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_43b6454f494626099809fb212af80e92.setIcon(icon_6e3b909371b433b589bfd1474f5d570c);
+            
+    
+            var marker_99179598cfcad997cda4aaf548dc00db = L.marker(
+                [-6.5694265, 106.7772017],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5cb97dd48b874a1e96478d16799b7796 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_699a9d4124b063b03b21787ccafd4b8b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3dfebb33d16ff0c1bd17cd7799d40577 = $(`<div id="html_3dfebb33d16ff0c1bd17cd7799d40577" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Lumos Coffee Studio</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_699a9d4124b063b03b21787ccafd4b8b.setContent(html_3dfebb33d16ff0c1bd17cd7799d40577);
+            
+        
+
+        marker_99179598cfcad997cda4aaf548dc00db.bindPopup(popup_699a9d4124b063b03b21787ccafd4b8b)
+        ;
+
+        
+    
+    
+            marker_99179598cfcad997cda4aaf548dc00db.bindTooltip(
+                `<div>
+                     Lumos Coffee Studio (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_99179598cfcad997cda4aaf548dc00db.setIcon(icon_5cb97dd48b874a1e96478d16799b7796);
+            
+    
+            var marker_cdefe3ce79fe9b58e7c447cc212f4ceb = L.marker(
+                [-6.5801637, 106.7509668],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_a84eeca2658cd27af7301145168ef113 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d8167cea52fef5620d648c721966207e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_25eeb795b255896ab7b73dcde7b23e15 = $(`<div id="html_25eeb795b255896ab7b73dcde7b23e15" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>EveryThey Coffee and Plant</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_d8167cea52fef5620d648c721966207e.setContent(html_25eeb795b255896ab7b73dcde7b23e15);
+            
+        
+
+        marker_cdefe3ce79fe9b58e7c447cc212f4ceb.bindPopup(popup_d8167cea52fef5620d648c721966207e)
+        ;
+
+        
+    
+    
+            marker_cdefe3ce79fe9b58e7c447cc212f4ceb.bindTooltip(
+                `<div>
+                     EveryThey Coffee and Plant (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cdefe3ce79fe9b58e7c447cc212f4ceb.setIcon(icon_a84eeca2658cd27af7301145168ef113);
+            
+    
+            var marker_4822ee6f73810f7fdcb1aa79373296fc = L.marker(
+                [-6.5856449, 106.816602],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_c6ea61a8115156826867a67e2b626229 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_52d55f7a8b350d35ad45f4039058f29e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7996fe189ca0e78762111cbb3ca0bd17 = $(`<div id="html_7996fe189ca0e78762111cbb3ca0bd17" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Spoke Coffee Bogor</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_52d55f7a8b350d35ad45f4039058f29e.setContent(html_7996fe189ca0e78762111cbb3ca0bd17);
+            
+        
+
+        marker_4822ee6f73810f7fdcb1aa79373296fc.bindPopup(popup_52d55f7a8b350d35ad45f4039058f29e)
+        ;
+
+        
+    
+    
+            marker_4822ee6f73810f7fdcb1aa79373296fc.bindTooltip(
+                `<div>
+                     Spoke Coffee Bogor (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4822ee6f73810f7fdcb1aa79373296fc.setIcon(icon_c6ea61a8115156826867a67e2b626229);
+            
+    
+            var marker_e1ec298f4a3ecf7bb79cdc697f380dbd = L.marker(
+                [-6.5725312, 106.7747495],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_702f404994496addf34d9cabcf5cc268 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_655a342fe7dd4e95a542a053d58785c9 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_abf264300b50890a97dfed2ca3aa944b = $(`<div id="html_abf264300b50890a97dfed2ca3aa944b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Legacy indonesian coffee</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 1-25.000     </div>     </div>`)[0];
+                popup_655a342fe7dd4e95a542a053d58785c9.setContent(html_abf264300b50890a97dfed2ca3aa944b);
+            
+        
+
+        marker_e1ec298f4a3ecf7bb79cdc697f380dbd.bindPopup(popup_655a342fe7dd4e95a542a053d58785c9)
+        ;
+
+        
+    
+    
+            marker_e1ec298f4a3ecf7bb79cdc697f380dbd.bindTooltip(
+                `<div>
+                     Legacy indonesian coffee (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e1ec298f4a3ecf7bb79cdc697f380dbd.setIcon(icon_702f404994496addf34d9cabcf5cc268);
+            
+    
+            var marker_2a8b714ea05f44e4b51ee50817531a1e = L.marker(
+                [-6.5706068, 106.802529],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3f8d4dce339505ffd828cac7e2b9dba1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_710ccf01c5e87625b9194990c900a074 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c281741c432f902aae6d5ebfabf124bf = $(`<div id="html_c281741c432f902aae6d5ebfabf124bf" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>SNDAY COFFEE</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_710ccf01c5e87625b9194990c900a074.setContent(html_c281741c432f902aae6d5ebfabf124bf);
+            
+        
+
+        marker_2a8b714ea05f44e4b51ee50817531a1e.bindPopup(popup_710ccf01c5e87625b9194990c900a074)
+        ;
+
+        
+    
+    
+            marker_2a8b714ea05f44e4b51ee50817531a1e.bindTooltip(
+                `<div>
+                     SNDAY COFFEE (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2a8b714ea05f44e4b51ee50817531a1e.setIcon(icon_3f8d4dce339505ffd828cac7e2b9dba1);
+            
+    
+            var marker_00e5e8f636456792d5e250070311f0f3 = L.marker(
+                [-6.5824469, 106.811316],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_6c49f2d4d92d7309a567def7025e04e3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b4db832b9fc6777d9b26c52064ab6501 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2d6f56884f44bb1d97efd7dfc17fb458 = $(`<div id="html_2d6f56884f44bb1d97efd7dfc17fb458" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>The Coffee Companion Coffee Roaster</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_b4db832b9fc6777d9b26c52064ab6501.setContent(html_2d6f56884f44bb1d97efd7dfc17fb458);
+            
+        
+
+        marker_00e5e8f636456792d5e250070311f0f3.bindPopup(popup_b4db832b9fc6777d9b26c52064ab6501)
+        ;
+
+        
+    
+    
+            marker_00e5e8f636456792d5e250070311f0f3.bindTooltip(
+                `<div>
+                     The Coffee Companion Coffee Roaster (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_00e5e8f636456792d5e250070311f0f3.setIcon(icon_6c49f2d4d92d7309a567def7025e04e3);
+            
+    
+            var marker_bb3b454383385247c488c0d61fa0311a = L.marker(
+                [-6.5893091, 106.7965333],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5798c64552466f77af4a1e0614e55a6c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0f6e97a636c138650ba8f7da993bccd7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0d899b2cbefa78c1e83fb929b3753d08 = $(`<div id="html_0d899b2cbefa78c1e83fb929b3753d08" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Fore Coffee - Yogya Bogor Junction</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_0f6e97a636c138650ba8f7da993bccd7.setContent(html_0d899b2cbefa78c1e83fb929b3753d08);
+            
+        
+
+        marker_bb3b454383385247c488c0d61fa0311a.bindPopup(popup_0f6e97a636c138650ba8f7da993bccd7)
+        ;
+
+        
+    
+    
+            marker_bb3b454383385247c488c0d61fa0311a.bindTooltip(
+                `<div>
+                     Fore Coffee - Yogya Bogor Junction (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bb3b454383385247c488c0d61fa0311a.setIcon(icon_5798c64552466f77af4a1e0614e55a6c);
+            
+    
+            var marker_fb884ab007c1869abf9c2752921dd58c = L.marker(
+                [-6.5884089, 106.8053913],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_98fae533aba11ae114b7d489c4a73660 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dce30f827fc3d749a15dc824ee0c6b39 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_75f4a3e4f7e905b24d601eae006f0d29 = $(`<div id="html_75f4a3e4f7e905b24d601eae006f0d29" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Second Home Coffee & Eatery</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_dce30f827fc3d749a15dc824ee0c6b39.setContent(html_75f4a3e4f7e905b24d601eae006f0d29);
+            
+        
+
+        marker_fb884ab007c1869abf9c2752921dd58c.bindPopup(popup_dce30f827fc3d749a15dc824ee0c6b39)
+        ;
+
+        
+    
+    
+            marker_fb884ab007c1869abf9c2752921dd58c.bindTooltip(
+                `<div>
+                     Second Home Coffee & Eatery (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fb884ab007c1869abf9c2752921dd58c.setIcon(icon_98fae533aba11ae114b7d489c4a73660);
+            
+    
+            var marker_5792d1cc8000113bbeaa2bd353a44505 = L.marker(
+                [-6.5817782, 106.8167374],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_40e51a93279a8073d9d07b5ebb9441ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95008b4e84d2eb18a73f58a9fd59000d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eab163f50f5c6b4c6a535f491bc469cf = $(`<div id="html_eab163f50f5c6b4c6a535f491bc469cf" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Ejji Coffee Corner District 26 Bogor Utara</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_95008b4e84d2eb18a73f58a9fd59000d.setContent(html_eab163f50f5c6b4c6a535f491bc469cf);
+            
+        
+
+        marker_5792d1cc8000113bbeaa2bd353a44505.bindPopup(popup_95008b4e84d2eb18a73f58a9fd59000d)
+        ;
+
+        
+    
+    
+            marker_5792d1cc8000113bbeaa2bd353a44505.bindTooltip(
+                `<div>
+                     Ejji Coffee Corner District 26 Bogor Utara (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5792d1cc8000113bbeaa2bd353a44505.setIcon(icon_40e51a93279a8073d9d07b5ebb9441ba);
+            
+    
+            var marker_f83c8232b2e0bfad92d68735ccaa94ee = L.marker(
+                [-6.5625107, 106.7442433],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_402cf1c4c39d25294540ac265ba0cb9a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_94836273df7cfc24a6b8e10f0bc6ed18 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_feb9861cf28ed9f2e47eec718eace56b = $(`<div id="html_feb9861cf28ed9f2e47eec718eace56b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Resto coffee sisi barat</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_94836273df7cfc24a6b8e10f0bc6ed18.setContent(html_feb9861cf28ed9f2e47eec718eace56b);
+            
+        
+
+        marker_f83c8232b2e0bfad92d68735ccaa94ee.bindPopup(popup_94836273df7cfc24a6b8e10f0bc6ed18)
+        ;
+
+        
+    
+    
+            marker_f83c8232b2e0bfad92d68735ccaa94ee.bindTooltip(
+                `<div>
+                     Resto coffee sisi barat (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f83c8232b2e0bfad92d68735ccaa94ee.setIcon(icon_402cf1c4c39d25294540ac265ba0cb9a);
+            
+    
+            var marker_d7fd1851b7fe38105ea0aab5f81fd36a = L.marker(
+                [-6.6013142, 106.7924432],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_8401c94f11f3134c7f9eea885d283a71 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_58e5bc6fe3149c6e85c9a43da90b846d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3f735a14ad64e7a5133833110e7c343f = $(`<div id="html_3f735a14ad64e7a5133833110e7c343f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Cinta Asli Bogor</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> nan     </div>     </div>`)[0];
+                popup_58e5bc6fe3149c6e85c9a43da90b846d.setContent(html_3f735a14ad64e7a5133833110e7c343f);
+            
+        
+
+        marker_d7fd1851b7fe38105ea0aab5f81fd36a.bindPopup(popup_58e5bc6fe3149c6e85c9a43da90b846d)
+        ;
+
+        
+    
+    
+            marker_d7fd1851b7fe38105ea0aab5f81fd36a.bindTooltip(
+                `<div>
+                     Kopi Cinta Asli Bogor (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d7fd1851b7fe38105ea0aab5f81fd36a.setIcon(icon_8401c94f11f3134c7f9eea885d283a71);
+            
+    
+            var marker_85a2a2a85b3cc9c71a593e0a79e66cf3 = L.marker(
+                [-6.609612, 106.8130402],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_857400737bfa949fcbc62e234a070576 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ebd1fb257dc6ec5d5ce8e4004826518b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c04eb84c58ba8a599b93a30fe4fa36c8 = $(`<div id="html_c04eb84c58ba8a599b93a30fe4fa36c8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Nako & Warung Nako Padjajaran</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_ebd1fb257dc6ec5d5ce8e4004826518b.setContent(html_c04eb84c58ba8a599b93a30fe4fa36c8);
+            
+        
+
+        marker_85a2a2a85b3cc9c71a593e0a79e66cf3.bindPopup(popup_ebd1fb257dc6ec5d5ce8e4004826518b)
+        ;
+
+        
+    
+    
+            marker_85a2a2a85b3cc9c71a593e0a79e66cf3.bindTooltip(
+                `<div>
+                     Kopi Nako & Warung Nako Padjajaran (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_85a2a2a85b3cc9c71a593e0a79e66cf3.setIcon(icon_857400737bfa949fcbc62e234a070576);
+            
+    
+            var marker_12ab8e1e8850fd044df51a9a3c957493 = L.marker(
+                [-6.6052125, 106.810097],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_8a5e67d001ef8c4709e8908ca1bcb19d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5c455a1c241aebfd493d10d7ed85c1e1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_298850eadba8a2b56ee41451d9641190 = $(`<div id="html_298850eadba8a2b56ee41451d9641190" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Say Hello Coffee-Cakes Story</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_5c455a1c241aebfd493d10d7ed85c1e1.setContent(html_298850eadba8a2b56ee41451d9641190);
+            
+        
+
+        marker_12ab8e1e8850fd044df51a9a3c957493.bindPopup(popup_5c455a1c241aebfd493d10d7ed85c1e1)
+        ;
+
+        
+    
+    
+            marker_12ab8e1e8850fd044df51a9a3c957493.bindTooltip(
+                `<div>
+                     Say Hello Coffee-Cakes Story (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_12ab8e1e8850fd044df51a9a3c957493.setIcon(icon_8a5e67d001ef8c4709e8908ca1bcb19d);
+            
+    
+            var marker_5628dce53477dec0d03c393d4f4666d3 = L.marker(
+                [-6.595648, 106.8063099],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_24c2ea56e69fb5f129d0ce87fab3c5ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c04e8806420b96b794003f80e0f53f82 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e6eb80ff00f9ac8952d98c28a2fe3a85 = $(`<div id="html_e6eb80ff00f9ac8952d98c28a2fe3a85" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Artisan Coffee Indonesia</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 5.0 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_c04e8806420b96b794003f80e0f53f82.setContent(html_e6eb80ff00f9ac8952d98c28a2fe3a85);
+            
+        
+
+        marker_5628dce53477dec0d03c393d4f4666d3.bindPopup(popup_c04e8806420b96b794003f80e0f53f82)
+        ;
+
+        
+    
+    
+            marker_5628dce53477dec0d03c393d4f4666d3.bindTooltip(
+                `<div>
+                     Artisan Coffee Indonesia (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5628dce53477dec0d03c393d4f4666d3.setIcon(icon_24c2ea56e69fb5f129d0ce87fab3c5ee);
+            
+    
+            var marker_50fe0df2f875c5ddf715b041a6a0fe2a = L.marker(
+                [-6.5924597, 106.816228],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5c3cb2475664034bdaeeaa9d91374953 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3c65e5094653c834bfbeec94d6ceb562 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5230a666116e7a76d5cb4dcaf583a092 = $(`<div id="html_5230a666116e7a76d5cb4dcaf583a092" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Agreya Coffee - Bogor</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 50-100K     </div>     </div>`)[0];
+                popup_3c65e5094653c834bfbeec94d6ceb562.setContent(html_5230a666116e7a76d5cb4dcaf583a092);
+            
+        
+
+        marker_50fe0df2f875c5ddf715b041a6a0fe2a.bindPopup(popup_3c65e5094653c834bfbeec94d6ceb562)
+        ;
+
+        
+    
+    
+            marker_50fe0df2f875c5ddf715b041a6a0fe2a.bindTooltip(
+                `<div>
+                     Agreya Coffee - Bogor (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_50fe0df2f875c5ddf715b041a6a0fe2a.setIcon(icon_5c3cb2475664034bdaeeaa9d91374953);
+            
+    
+            var marker_c81bb3eacf88cbe73159251697e84b0d = L.marker(
+                [-6.6088147, 106.8122691],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_cb0b20af1f29894665e981a3deb60a65 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ced60aad43a932284fcd5df3ed378cd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2539733f0d6c782c87e413bf0360df30 = $(`<div id="html_2539733f0d6c782c87e413bf0360df30" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kawan Baru | Coffee & Kitchen</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_5ced60aad43a932284fcd5df3ed378cd.setContent(html_2539733f0d6c782c87e413bf0360df30);
+            
+        
+
+        marker_c81bb3eacf88cbe73159251697e84b0d.bindPopup(popup_5ced60aad43a932284fcd5df3ed378cd)
+        ;
+
+        
+    
+    
+            marker_c81bb3eacf88cbe73159251697e84b0d.bindTooltip(
+                `<div>
+                     Kawan Baru | Coffee & Kitchen (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c81bb3eacf88cbe73159251697e84b0d.setIcon(icon_cb0b20af1f29894665e981a3deb60a65);
+            
+    
+            var marker_133f1155379a6681b24c478a03b6db54 = L.marker(
+                [-6.5906121, 106.8033287],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f0baf0e18c6d590ca09bc800df5478ba = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4353656757aefbb09733c99e1dbe582f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7f383cfbe074183ac1d810cd1f4b1aca = $(`<div id="html_7f383cfbe074183ac1d810cd1f4b1aca" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>PICCOLO COFFEE LOUNGE</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> nan     </div>     </div>`)[0];
+                popup_4353656757aefbb09733c99e1dbe582f.setContent(html_7f383cfbe074183ac1d810cd1f4b1aca);
+            
+        
+
+        marker_133f1155379a6681b24c478a03b6db54.bindPopup(popup_4353656757aefbb09733c99e1dbe582f)
+        ;
+
+        
+    
+    
+            marker_133f1155379a6681b24c478a03b6db54.bindTooltip(
+                `<div>
+                     PICCOLO COFFEE LOUNGE (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_133f1155379a6681b24c478a03b6db54.setIcon(icon_f0baf0e18c6d590ca09bc800df5478ba);
+            
+    
+            var marker_91212f004e472aac4e7f08f787cd8dbe = L.marker(
+                [-6.6103203, 106.8198977],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_2102b098b1eb03b61114a6fc46285aef = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_93bb0473d9a468597888d4142e2df235 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e40fc47b5fb04d8705465b843cfe547d = $(`<div id="html_e40fc47b5fb04d8705465b843cfe547d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Seahorse Coffee and Kitchen</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-75K     </div>     </div>`)[0];
+                popup_93bb0473d9a468597888d4142e2df235.setContent(html_e40fc47b5fb04d8705465b843cfe547d);
+            
+        
+
+        marker_91212f004e472aac4e7f08f787cd8dbe.bindPopup(popup_93bb0473d9a468597888d4142e2df235)
+        ;
+
+        
+    
+    
+            marker_91212f004e472aac4e7f08f787cd8dbe.bindTooltip(
+                `<div>
+                     Seahorse Coffee and Kitchen (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_91212f004e472aac4e7f08f787cd8dbe.setIcon(icon_2102b098b1eb03b61114a6fc46285aef);
+            
+    
+            var marker_3ac2930478acd9b80510de0a1abf59b3 = L.marker(
+                [-6.5940392, 106.7924582],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_70b195386a939e52e55152b88fb63507 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b276806172cc2fa44a73f63226e810a0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_952756ff7cf24f0186626f08c9a5806f = $(`<div id="html_952756ff7cf24f0186626f08c9a5806f" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>UNCLEJOKOPI.ID</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_b276806172cc2fa44a73f63226e810a0.setContent(html_952756ff7cf24f0186626f08c9a5806f);
+            
+        
+
+        marker_3ac2930478acd9b80510de0a1abf59b3.bindPopup(popup_b276806172cc2fa44a73f63226e810a0)
+        ;
+
+        
+    
+    
+            marker_3ac2930478acd9b80510de0a1abf59b3.bindTooltip(
+                `<div>
+                     UNCLEJOKOPI.ID (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3ac2930478acd9b80510de0a1abf59b3.setIcon(icon_70b195386a939e52e55152b88fb63507);
+            
+    
+            var marker_1c8afd1559173708759f8c6d9f75bc60 = L.marker(
+                [-6.5993779, 106.8155229],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_89e4d6a1d385b762efc15a8981ae46fd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_140707f1140799dc9ee83953122446f5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_667c2fa084c5f8ebaeef781c301496ac = $(`<div id="html_667c2fa084c5f8ebaeef781c301496ac" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>No.101 Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_140707f1140799dc9ee83953122446f5.setContent(html_667c2fa084c5f8ebaeef781c301496ac);
+            
+        
+
+        marker_1c8afd1559173708759f8c6d9f75bc60.bindPopup(popup_140707f1140799dc9ee83953122446f5)
+        ;
+
+        
+    
+    
+            marker_1c8afd1559173708759f8c6d9f75bc60.bindTooltip(
+                `<div>
+                     No.101 Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1c8afd1559173708759f8c6d9f75bc60.setIcon(icon_89e4d6a1d385b762efc15a8981ae46fd);
+            
+    
+            var marker_ce4c8451ad8de4824c0d3809e5d612f8 = L.marker(
+                [-6.6046556, 106.808141],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_c2b6fe10bf89a42e11495e7de6f7ffd9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4593c4bfc2953c3fcbdb1eaa584711d7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c485ce5736f655f2b15887a47b4f420b = $(`<div id="html_c485ce5736f655f2b15887a47b4f420b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Mardika coffee roastery etc BINA MARGA</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_4593c4bfc2953c3fcbdb1eaa584711d7.setContent(html_c485ce5736f655f2b15887a47b4f420b);
+            
+        
+
+        marker_ce4c8451ad8de4824c0d3809e5d612f8.bindPopup(popup_4593c4bfc2953c3fcbdb1eaa584711d7)
+        ;
+
+        
+    
+    
+            marker_ce4c8451ad8de4824c0d3809e5d612f8.bindTooltip(
+                `<div>
+                     Mardika coffee roastery etc BINA MARGA (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce4c8451ad8de4824c0d3809e5d612f8.setIcon(icon_c2b6fe10bf89a42e11495e7de6f7ffd9);
+            
+    
+            var marker_2eb37c587cf35ad43a00c8fee3da3158 = L.marker(
+                [-6.590997, 106.806387],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_25809dc7022b8e01a9dfb8497d12d9cc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c15ec2150954e79ebb414bdb47728606 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d89c500ac5fae2ce483b96801c5f4126 = $(`<div id="html_d89c500ac5fae2ce483b96801c5f4126" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Imah Nini Coffee & Kitchen</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_c15ec2150954e79ebb414bdb47728606.setContent(html_d89c500ac5fae2ce483b96801c5f4126);
+            
+        
+
+        marker_2eb37c587cf35ad43a00c8fee3da3158.bindPopup(popup_c15ec2150954e79ebb414bdb47728606)
+        ;
+
+        
+    
+    
+            marker_2eb37c587cf35ad43a00c8fee3da3158.bindTooltip(
+                `<div>
+                     Imah Nini Coffee & Kitchen (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2eb37c587cf35ad43a00c8fee3da3158.setIcon(icon_25809dc7022b8e01a9dfb8497d12d9cc);
+            
+    
+            var marker_ce98b826c5f962105a8efb7e5299244d = L.marker(
+                [-6.6080662, 106.8191664],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_2485d7fe2b20c90098754c561402f9e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b78eb2bfab15532868867ca4a0664267 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_72105a298358202e69cc337efcd1cafc = $(`<div id="html_72105a298358202e69cc337efcd1cafc" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Crove coffee</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_b78eb2bfab15532868867ca4a0664267.setContent(html_72105a298358202e69cc337efcd1cafc);
+            
+        
+
+        marker_ce98b826c5f962105a8efb7e5299244d.bindPopup(popup_b78eb2bfab15532868867ca4a0664267)
+        ;
+
+        
+    
+    
+            marker_ce98b826c5f962105a8efb7e5299244d.bindTooltip(
+                `<div>
+                     Crove coffee (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce98b826c5f962105a8efb7e5299244d.setIcon(icon_2485d7fe2b20c90098754c561402f9e4);
+            
+    
+            var marker_4222042e757571c3bdaa42adec400cc1 = L.marker(
+                [-6.57038, 106.80091],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_d53962f9a1c6b8dd1c1074128479cfdb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_df00d11b03aaec5f14b47a9f4cfd7b55 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_319f8379e4f97863cad9e68eec676bde = $(`<div id="html_319f8379e4f97863cad9e68eec676bde" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Dreezel Coffee Bincarung Bogor</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_df00d11b03aaec5f14b47a9f4cfd7b55.setContent(html_319f8379e4f97863cad9e68eec676bde);
+            
+        
+
+        marker_4222042e757571c3bdaa42adec400cc1.bindPopup(popup_df00d11b03aaec5f14b47a9f4cfd7b55)
+        ;
+
+        
+    
+    
+            marker_4222042e757571c3bdaa42adec400cc1.bindTooltip(
+                `<div>
+                     Dreezel Coffee Bincarung Bogor (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4222042e757571c3bdaa42adec400cc1.setIcon(icon_d53962f9a1c6b8dd1c1074128479cfdb);
+            
+    
+            var marker_39cdd3fe854d0bd76c6892f4429fbe9b = L.marker(
+                [-6.5845928, 106.7970422],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_1578fc7c9718e6411ad59b652e2491e2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a772ae0369a3a2e9445c07181e224f83 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f18ed5c71a50c3c51a8268c4d92bbf84 = $(`<div id="html_f18ed5c71a50c3c51a8268c4d92bbf84" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>JCO RESERVE SUDIRMAN BOGOR</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-75K     </div>     </div>`)[0];
+                popup_a772ae0369a3a2e9445c07181e224f83.setContent(html_f18ed5c71a50c3c51a8268c4d92bbf84);
+            
+        
+
+        marker_39cdd3fe854d0bd76c6892f4429fbe9b.bindPopup(popup_a772ae0369a3a2e9445c07181e224f83)
+        ;
+
+        
+    
+    
+            marker_39cdd3fe854d0bd76c6892f4429fbe9b.bindTooltip(
+                `<div>
+                     JCO RESERVE SUDIRMAN BOGOR (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_39cdd3fe854d0bd76c6892f4429fbe9b.setIcon(icon_1578fc7c9718e6411ad59b652e2491e2);
+            
+    
+            var marker_6da0c668b214527b8d07b1a17ebd2893 = L.marker(
+                [-6.5666884, 106.8028476],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3f51a4658d606b8d74bfc4b9a0ec024b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0781abeb7a8b9eba10a9669f3808a8a7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ae123e9e0a73bcfb5fecde2233dc7ac8 = $(`<div id="html_ae123e9e0a73bcfb5fecde2233dc7ac8" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Ta-Mu Coffee</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_0781abeb7a8b9eba10a9669f3808a8a7.setContent(html_ae123e9e0a73bcfb5fecde2233dc7ac8);
+            
+        
+
+        marker_6da0c668b214527b8d07b1a17ebd2893.bindPopup(popup_0781abeb7a8b9eba10a9669f3808a8a7)
+        ;
+
+        
+    
+    
+            marker_6da0c668b214527b8d07b1a17ebd2893.bindTooltip(
+                `<div>
+                     Ta-Mu Coffee (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6da0c668b214527b8d07b1a17ebd2893.setIcon(icon_3f51a4658d606b8d74bfc4b9a0ec024b);
+            
+    
+            var marker_c41ab2f65f724f067729e0c826168deb = L.marker(
+                [-6.6025458, 106.8061615],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3811521d0d39c5924d2eda23168bda21 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5670cdfa20b09b86ef8371571a1cbf12 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_410d468e66b824726381aa6dfacaeb75 = $(`<div id="html_410d468e66b824726381aa6dfacaeb75" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Oey Bogor</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.4 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_5670cdfa20b09b86ef8371571a1cbf12.setContent(html_410d468e66b824726381aa6dfacaeb75);
+            
+        
+
+        marker_c41ab2f65f724f067729e0c826168deb.bindPopup(popup_5670cdfa20b09b86ef8371571a1cbf12)
+        ;
+
+        
+    
+    
+            marker_c41ab2f65f724f067729e0c826168deb.bindTooltip(
+                `<div>
+                     Kopi Oey Bogor (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c41ab2f65f724f067729e0c826168deb.setIcon(icon_3811521d0d39c5924d2eda23168bda21);
+            
+    
+            var marker_252783d77988c612156d368f206f51c6 = L.marker(
+                [-6.5707789, 106.8043429],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_c026fd9d54aac3f793da3ba6c5410792 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7920451fbcc6d0a0b02a293e2b1bfe4f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b640a4e8513f4bf7c0dfdf015b1badef = $(`<div id="html_b640a4e8513f4bf7c0dfdf015b1badef" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Aumont Kofie</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_7920451fbcc6d0a0b02a293e2b1bfe4f.setContent(html_b640a4e8513f4bf7c0dfdf015b1badef);
+            
+        
+
+        marker_252783d77988c612156d368f206f51c6.bindPopup(popup_7920451fbcc6d0a0b02a293e2b1bfe4f)
+        ;
+
+        
+    
+    
+            marker_252783d77988c612156d368f206f51c6.bindTooltip(
+                `<div>
+                     Aumont Kofie (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_252783d77988c612156d368f206f51c6.setIcon(icon_c026fd9d54aac3f793da3ba6c5410792);
+            
+    
+            var marker_20dea243bbf9a9715d06522148178ff4 = L.marker(
+                [-6.5707789, 106.8043429],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f8096eb53503a9407bc9ee6731673034 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d2cd555fc94fcb92f7b9170cfc57c38c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a7a7b59d065fd3b8cce3c241a18b424d = $(`<div id="html_a7a7b59d065fd3b8cce3c241a18b424d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Aumont Kofie</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_d2cd555fc94fcb92f7b9170cfc57c38c.setContent(html_a7a7b59d065fd3b8cce3c241a18b424d);
+            
+        
+
+        marker_20dea243bbf9a9715d06522148178ff4.bindPopup(popup_d2cd555fc94fcb92f7b9170cfc57c38c)
+        ;
+
+        
+    
+    
+            marker_20dea243bbf9a9715d06522148178ff4.bindTooltip(
+                `<div>
+                     Aumont Kofie (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_20dea243bbf9a9715d06522148178ff4.setIcon(icon_f8096eb53503a9407bc9ee6731673034);
+            
+    
+            var marker_ede402eb2d273068d5239d39b89a0b57 = L.marker(
+                [-6.6046556, 106.808141],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_d0763548cd45afe17bf7d50dfbb14d1c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bab9847a8862582986981af2c344d45d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_278318de3a56da3c7e2ac8c554090e4a = $(`<div id="html_278318de3a56da3c7e2ac8c554090e4a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Mardika coffee roastery etc BINA MARGA</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_bab9847a8862582986981af2c344d45d.setContent(html_278318de3a56da3c7e2ac8c554090e4a);
+            
+        
+
+        marker_ede402eb2d273068d5239d39b89a0b57.bindPopup(popup_bab9847a8862582986981af2c344d45d)
+        ;
+
+        
+    
+    
+            marker_ede402eb2d273068d5239d39b89a0b57.bindTooltip(
+                `<div>
+                     Mardika coffee roastery etc BINA MARGA (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ede402eb2d273068d5239d39b89a0b57.setIcon(icon_d0763548cd45afe17bf7d50dfbb14d1c);
+            
+    
+            var marker_af3e35bd0803b20bf83e8e98292b03bb = L.marker(
+                [-6.5753676, 106.8644623],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_7e9190bcdb574b9e1f3ece137e850526 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a979ff60c93dcee5d9bffef5b4776969 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_071c0a0afda757c8ea4084720674352a = $(`<div id="html_071c0a0afda757c8ea4084720674352a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Anthology Coffee And Tea</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_a979ff60c93dcee5d9bffef5b4776969.setContent(html_071c0a0afda757c8ea4084720674352a);
+            
+        
+
+        marker_af3e35bd0803b20bf83e8e98292b03bb.bindPopup(popup_a979ff60c93dcee5d9bffef5b4776969)
+        ;
+
+        
+    
+    
+            marker_af3e35bd0803b20bf83e8e98292b03bb.bindTooltip(
+                `<div>
+                     Anthology Coffee And Tea (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_af3e35bd0803b20bf83e8e98292b03bb.setIcon(icon_7e9190bcdb574b9e1f3ece137e850526);
+            
+    
+            var marker_4d24e7b9c311bc08229a16abd9c1be3e = L.marker(
+                [-6.5666884, 106.8028476],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_cdc0cc53b5d4f21371246ec96dfa4d59 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_08acb0fe64b85062dc63d1266bb2d31b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6fd7bce97c9bf98c79371b09ac573624 = $(`<div id="html_6fd7bce97c9bf98c79371b09ac573624" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Ta-Mu Coffee</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_08acb0fe64b85062dc63d1266bb2d31b.setContent(html_6fd7bce97c9bf98c79371b09ac573624);
+            
+        
+
+        marker_4d24e7b9c311bc08229a16abd9c1be3e.bindPopup(popup_08acb0fe64b85062dc63d1266bb2d31b)
+        ;
+
+        
+    
+    
+            marker_4d24e7b9c311bc08229a16abd9c1be3e.bindTooltip(
+                `<div>
+                     Ta-Mu Coffee (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4d24e7b9c311bc08229a16abd9c1be3e.setIcon(icon_cdc0cc53b5d4f21371246ec96dfa4d59);
+            
+    
+            var marker_7ee3595837206389cbed23ff51e7433d = L.marker(
+                [-6.6098269, 106.8044633],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_fb1f40067076aff181e42ab9b3eea7ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_06575024d126724b63ad87bbee1d1f61 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e02d9c039bc03bc256573b56236fa0b3 = $(`<div id="html_e02d9c039bc03bc256573b56236fa0b3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Cafe de Aut</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_06575024d126724b63ad87bbee1d1f61.setContent(html_e02d9c039bc03bc256573b56236fa0b3);
+            
+        
+
+        marker_7ee3595837206389cbed23ff51e7433d.bindPopup(popup_06575024d126724b63ad87bbee1d1f61)
+        ;
+
+        
+    
+    
+            marker_7ee3595837206389cbed23ff51e7433d.bindTooltip(
+                `<div>
+                     Cafe de Aut (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7ee3595837206389cbed23ff51e7433d.setIcon(icon_fb1f40067076aff181e42ab9b3eea7ae);
+            
+    
+            var marker_1b1a48f55a26a54507c4249d7137e4d6 = L.marker(
+                [-6.5887047, 106.7944397],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f231c38dfd41b760baca7229c773f547 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_230e83fb252ce1edac06fcda508119d1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_93664e1184fc7aba9e5636f2041c44ea = $(`<div id="html_93664e1184fc7aba9e5636f2041c44ea" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Groovy Space</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> nan     </div>     </div>`)[0];
+                popup_230e83fb252ce1edac06fcda508119d1.setContent(html_93664e1184fc7aba9e5636f2041c44ea);
+            
+        
+
+        marker_1b1a48f55a26a54507c4249d7137e4d6.bindPopup(popup_230e83fb252ce1edac06fcda508119d1)
+        ;
+
+        
+    
+    
+            marker_1b1a48f55a26a54507c4249d7137e4d6.bindTooltip(
+                `<div>
+                     Groovy Space (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1b1a48f55a26a54507c4249d7137e4d6.setIcon(icon_f231c38dfd41b760baca7229c773f547);
+            
+    
+            var marker_bd51b05085ab5edca9f374f06535c43e = L.marker(
+                [-6.5826705, 106.7787782],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_bd22ccefe738f78e23564e0390becadf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_69f24e5b619b4a804949a9a18a1e1ee3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ebe16261be134afce739c099a69b446a = $(`<div id="html_ebe16261be134afce739c099a69b446a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Btari Coffee & Coworking Space</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_69f24e5b619b4a804949a9a18a1e1ee3.setContent(html_ebe16261be134afce739c099a69b446a);
+            
+        
+
+        marker_bd51b05085ab5edca9f374f06535c43e.bindPopup(popup_69f24e5b619b4a804949a9a18a1e1ee3)
+        ;
+
+        
+    
+    
+            marker_bd51b05085ab5edca9f374f06535c43e.bindTooltip(
+                `<div>
+                     Btari Coffee & Coworking Space (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bd51b05085ab5edca9f374f06535c43e.setIcon(icon_bd22ccefe738f78e23564e0390becadf);
+            
+    
+            var marker_f1a4cde1ceed9e5db22e6b4437100bc6 = L.marker(
+                [-6.6075948, 106.7948644],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3132d4e3848fd454f86204e1249065dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b1ab3f1bd19d5a4cc371abb79955754f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c6691cc9b8ac0f87e2ef322f9945c200 = $(`<div id="html_c6691cc9b8ac0f87e2ef322f9945c200" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>High & Dry Coffee Company</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 1-25.000     </div>     </div>`)[0];
+                popup_b1ab3f1bd19d5a4cc371abb79955754f.setContent(html_c6691cc9b8ac0f87e2ef322f9945c200);
+            
+        
+
+        marker_f1a4cde1ceed9e5db22e6b4437100bc6.bindPopup(popup_b1ab3f1bd19d5a4cc371abb79955754f)
+        ;
+
+        
+    
+    
+            marker_f1a4cde1ceed9e5db22e6b4437100bc6.bindTooltip(
+                `<div>
+                     High & Dry Coffee Company (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f1a4cde1ceed9e5db22e6b4437100bc6.setIcon(icon_3132d4e3848fd454f86204e1249065dd);
+            
+    
+            var marker_e85b3b9dfafbe08938b4f0f447bd16d3 = L.marker(
+                [-6.6025458, 106.8061615],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_7d514a87b7be1e10a1b2dfd65bee7c0f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5037b60ba5da7adee267d0a18917897c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_af506f04b8e7109f4549f13a430805f2 = $(`<div id="html_af506f04b8e7109f4549f13a430805f2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Oey Bogor</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.4 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_5037b60ba5da7adee267d0a18917897c.setContent(html_af506f04b8e7109f4549f13a430805f2);
+            
+        
+
+        marker_e85b3b9dfafbe08938b4f0f447bd16d3.bindPopup(popup_5037b60ba5da7adee267d0a18917897c)
+        ;
+
+        
+    
+    
+            marker_e85b3b9dfafbe08938b4f0f447bd16d3.bindTooltip(
+                `<div>
+                     Kopi Oey Bogor (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e85b3b9dfafbe08938b4f0f447bd16d3.setIcon(icon_7d514a87b7be1e10a1b2dfd65bee7c0f);
+            
+    
+            var marker_a58acc7f14f406ea4d2e741f56257261 = L.marker(
+                [-6.5917677, 106.8023441],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_1703aa873cd7262b72066a546b169396 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6de5af97eb2f0174f8b1dd198e61a221 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a4e12054d04be1482f82795dfe1cb5a2 = $(`<div id="html_a4e12054d04be1482f82795dfe1cb5a2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>INI CAFÉ</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_6de5af97eb2f0174f8b1dd198e61a221.setContent(html_a4e12054d04be1482f82795dfe1cb5a2);
+            
+        
+
+        marker_a58acc7f14f406ea4d2e741f56257261.bindPopup(popup_6de5af97eb2f0174f8b1dd198e61a221)
+        ;
+
+        
+    
+    
+            marker_a58acc7f14f406ea4d2e741f56257261.bindTooltip(
+                `<div>
+                     INI CAFÉ (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a58acc7f14f406ea4d2e741f56257261.setIcon(icon_1703aa873cd7262b72066a546b169396);
+            
+    
+            var marker_d9021ca3a501a8a95280fe511f4122ad = L.marker(
+                [-6.5996647, 106.8178428],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_dd7201fd09033d6b3e770becebb02c82 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_54e9b207246a7c0a9568106d91064863 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_81a80f026d09a7ff2f83b16c3a07795c = $(`<div id="html_81a80f026d09a7ff2f83b16c3a07795c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kedai Kopi Handoko</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_54e9b207246a7c0a9568106d91064863.setContent(html_81a80f026d09a7ff2f83b16c3a07795c);
+            
+        
+
+        marker_d9021ca3a501a8a95280fe511f4122ad.bindPopup(popup_54e9b207246a7c0a9568106d91064863)
+        ;
+
+        
+    
+    
+            marker_d9021ca3a501a8a95280fe511f4122ad.bindTooltip(
+                `<div>
+                     Kedai Kopi Handoko (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d9021ca3a501a8a95280fe511f4122ad.setIcon(icon_dd7201fd09033d6b3e770becebb02c82);
+            
+    
+            var marker_47f96d7c95d23c5e2776cf23209f75ce = L.marker(
+                [-6.5698506, 106.8000277],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_797c2a6b63124e183e2ba1b487f6b4b6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ce98e263865018690c553ca0f5c3347c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_92eddc3be83b635d94bd771ce5894a39 = $(`<div id="html_92eddc3be83b635d94bd771ce5894a39" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>BUITENS</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_ce98e263865018690c553ca0f5c3347c.setContent(html_92eddc3be83b635d94bd771ce5894a39);
+            
+        
+
+        marker_47f96d7c95d23c5e2776cf23209f75ce.bindPopup(popup_ce98e263865018690c553ca0f5c3347c)
+        ;
+
+        
+    
+    
+            marker_47f96d7c95d23c5e2776cf23209f75ce.bindTooltip(
+                `<div>
+                     BUITENS (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_47f96d7c95d23c5e2776cf23209f75ce.setIcon(icon_797c2a6b63124e183e2ba1b487f6b4b6);
+            
+    
+            var marker_2e60fc6183744bc3af3173ba770c3e2f = L.marker(
+                [-6.5905202, 106.7972608],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f69ab1c6dbd3c3752845f75c9486cec3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f233288eacfa5988744a49569fdceb9e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_60a32025a8a3bf6c3a5e86de5e2e6937 = $(`<div id="html_60a32025a8a3bf6c3a5e86de5e2e6937" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Starbucks Sudirman</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 50-75K     </div>     </div>`)[0];
+                popup_f233288eacfa5988744a49569fdceb9e.setContent(html_60a32025a8a3bf6c3a5e86de5e2e6937);
+            
+        
+
+        marker_2e60fc6183744bc3af3173ba770c3e2f.bindPopup(popup_f233288eacfa5988744a49569fdceb9e)
+        ;
+
+        
+    
+    
+            marker_2e60fc6183744bc3af3173ba770c3e2f.bindTooltip(
+                `<div>
+                     Starbucks Sudirman (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2e60fc6183744bc3af3173ba770c3e2f.setIcon(icon_f69ab1c6dbd3c3752845f75c9486cec3);
+            
+    
+            var marker_1966c245d3c1ebb34a2624aac5ebb7fb = L.marker(
+                [-6.595758, 106.7908385],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_1e73e9d9de491126196777515f47ad8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_42b4dcf23a05ad93a47686529393b8a6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e704332b8d96234baa736669e5a6b37a = $(`<div id="html_e704332b8d96234baa736669e5a6b37a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>I Love Bogor Warung Kopi Kereta</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_42b4dcf23a05ad93a47686529393b8a6.setContent(html_e704332b8d96234baa736669e5a6b37a);
+            
+        
+
+        marker_1966c245d3c1ebb34a2624aac5ebb7fb.bindPopup(popup_42b4dcf23a05ad93a47686529393b8a6)
+        ;
+
+        
+    
+    
+            marker_1966c245d3c1ebb34a2624aac5ebb7fb.bindTooltip(
+                `<div>
+                     I Love Bogor Warung Kopi Kereta (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1966c245d3c1ebb34a2624aac5ebb7fb.setIcon(icon_1e73e9d9de491126196777515f47ad8d);
+            
+    
+            var marker_31543f11b5d4e56325a30be042ce3961 = L.marker(
+                [-6.5704844, 106.8018843],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_a240849d8c00d6b8f4f0f9d32e7f288c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_72c5dae003b4fb7b0948dba68b121e71 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5799c0266c0214032a4223cf8cf16cbb = $(`<div id="html_5799c0266c0214032a4223cf8cf16cbb" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>KOPI KLAN - Beo</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_72c5dae003b4fb7b0948dba68b121e71.setContent(html_5799c0266c0214032a4223cf8cf16cbb);
+            
+        
+
+        marker_31543f11b5d4e56325a30be042ce3961.bindPopup(popup_72c5dae003b4fb7b0948dba68b121e71)
+        ;
+
+        
+    
+    
+            marker_31543f11b5d4e56325a30be042ce3961.bindTooltip(
+                `<div>
+                     KOPI KLAN - Beo (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_31543f11b5d4e56325a30be042ce3961.setIcon(icon_a240849d8c00d6b8f4f0f9d32e7f288c);
+            
+    
+            var marker_24f08e5090f3b74c95ff263641faab58 = L.marker(
+                [-6.560503, 106.7846437],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_b27830a743c3413edb76a962fa544bee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2ddaf87539a49b7ed83bb7ec988f67dc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7724da787a6208323c7fa4fcc08ca07a = $(`<div id="html_7724da787a6208323c7fa4fcc08ca07a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>The Classic Cafe Bogor</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_2ddaf87539a49b7ed83bb7ec988f67dc.setContent(html_7724da787a6208323c7fa4fcc08ca07a);
+            
+        
+
+        marker_24f08e5090f3b74c95ff263641faab58.bindPopup(popup_2ddaf87539a49b7ed83bb7ec988f67dc)
+        ;
+
+        
+    
+    
+            marker_24f08e5090f3b74c95ff263641faab58.bindTooltip(
+                `<div>
+                     The Classic Cafe Bogor (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_24f08e5090f3b74c95ff263641faab58.setIcon(icon_b27830a743c3413edb76a962fa544bee);
+            
+    
+            var marker_16b54f1bec0af7a1c557c053f5ea5310 = L.marker(
+                [-6.6014859, 106.7948799],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_50d2bcf0defd82934705a3528f20ebf9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e52c047e7a7cf75d91ae7e8deedc0929 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_84e9e3f98e261464f52828710bcc93b9 = $(`<div id="html_84e9e3f98e261464f52828710bcc93b9" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Nako Djuanda Bogor</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_e52c047e7a7cf75d91ae7e8deedc0929.setContent(html_84e9e3f98e261464f52828710bcc93b9);
+            
+        
+
+        marker_16b54f1bec0af7a1c557c053f5ea5310.bindPopup(popup_e52c047e7a7cf75d91ae7e8deedc0929)
+        ;
+
+        
+    
+    
+            marker_16b54f1bec0af7a1c557c053f5ea5310.bindTooltip(
+                `<div>
+                     Kopi Nako Djuanda Bogor (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_16b54f1bec0af7a1c557c053f5ea5310.setIcon(icon_50d2bcf0defd82934705a3528f20ebf9);
+            
+    
+            var marker_d0e5d26d2f5a57e9ca2a85a903738085 = L.marker(
+                [-6.5977051, 106.8058286],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_9c1f73f04f67efe1fbefb2712aec48f4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0eddc84ff3a81a3e9cac3f8f1d0f8c1d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f58a161f3e36ae114edca60d913f9d21 = $(`<div id="html_f58a161f3e36ae114edca60d913f9d21" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Vivere Coffee</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_0eddc84ff3a81a3e9cac3f8f1d0f8c1d.setContent(html_f58a161f3e36ae114edca60d913f9d21);
+            
+        
+
+        marker_d0e5d26d2f5a57e9ca2a85a903738085.bindPopup(popup_0eddc84ff3a81a3e9cac3f8f1d0f8c1d)
+        ;
+
+        
+    
+    
+            marker_d0e5d26d2f5a57e9ca2a85a903738085.bindTooltip(
+                `<div>
+                     Vivere Coffee (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d0e5d26d2f5a57e9ca2a85a903738085.setIcon(icon_9c1f73f04f67efe1fbefb2712aec48f4);
+            
+    
+            var marker_483b33a9d4fd6a3fa6c6162c5cb9cc79 = L.marker(
+                [-6.614055, 106.8129772],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_64edd07213defc938dbb227c0a1c3b9d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_74ddb80398a956b81f823fd957d5f158 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_69d18a3a4d65d91f0ed695a2851f48d2 = $(`<div id="html_69d18a3a4d65d91f0ed695a2851f48d2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Stockholm Syndrome</h4>         <b>Tipe:</b> Cluster 2: Hidden Gems<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 50-100K     </div>     </div>`)[0];
+                popup_74ddb80398a956b81f823fd957d5f158.setContent(html_69d18a3a4d65d91f0ed695a2851f48d2);
+            
+        
+
+        marker_483b33a9d4fd6a3fa6c6162c5cb9cc79.bindPopup(popup_74ddb80398a956b81f823fd957d5f158)
+        ;
+
+        
+    
+    
+            marker_483b33a9d4fd6a3fa6c6162c5cb9cc79.bindTooltip(
+                `<div>
+                     Stockholm Syndrome (Cluster 2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_483b33a9d4fd6a3fa6c6162c5cb9cc79.setIcon(icon_64edd07213defc938dbb227c0a1c3b9d);
+            
+    
+            var marker_788f905949880136441dd30f27f66854 = L.marker(
+                [-6.5963156, 106.806075],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_8a8473f7dac86809267062c7701e66e1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6924d98801c8153dade14c155251f16 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2e9ecfffcb226d851990e3e439ef33b1 = $(`<div id="html_2e9ecfffcb226d851990e3e439ef33b1" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Lili seduh saji</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_c6924d98801c8153dade14c155251f16.setContent(html_2e9ecfffcb226d851990e3e439ef33b1);
+            
+        
+
+        marker_788f905949880136441dd30f27f66854.bindPopup(popup_c6924d98801c8153dade14c155251f16)
+        ;
+
+        
+    
+    
+            marker_788f905949880136441dd30f27f66854.bindTooltip(
+                `<div>
+                     Lili seduh saji (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_788f905949880136441dd30f27f66854.setIcon(icon_8a8473f7dac86809267062c7701e66e1);
+            
+    
+            var marker_a800132149c7fa8c1420df16408d4a73 = L.marker(
+                [-6.5611524, 106.7659084],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_48ba8e4040ed4b525a75b12e0f7c4e0c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_487973a146024e5cd0e1c193e35fb8f0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e6cb63209a2362557e78175492f0c2b3 = $(`<div id="html_e6cb63209a2362557e78175492f0c2b3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kafe Studente Yasmin</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_487973a146024e5cd0e1c193e35fb8f0.setContent(html_e6cb63209a2362557e78175492f0c2b3);
+            
+        
+
+        marker_a800132149c7fa8c1420df16408d4a73.bindPopup(popup_487973a146024e5cd0e1c193e35fb8f0)
+        ;
+
+        
+    
+    
+            marker_a800132149c7fa8c1420df16408d4a73.bindTooltip(
+                `<div>
+                     Kafe Studente Yasmin (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a800132149c7fa8c1420df16408d4a73.setIcon(icon_48ba8e4040ed4b525a75b12e0f7c4e0c);
+            
+    
+            var marker_e3746b1c3822fdc95a88c94d439d60bc = L.marker(
+                [-6.5842442, 106.8002797],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_f7e3ec0fff4d19031f5b53bfa084bafc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4be01b7df429aae0fef84d217ff2e4f0 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9c67b7f772cf461832ae10117a3277c5 = $(`<div id="html_9c67b7f772cf461832ae10117a3277c5" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>RP House BOGOR by KOPI KAMU</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_4be01b7df429aae0fef84d217ff2e4f0.setContent(html_9c67b7f772cf461832ae10117a3277c5);
+            
+        
+
+        marker_e3746b1c3822fdc95a88c94d439d60bc.bindPopup(popup_4be01b7df429aae0fef84d217ff2e4f0)
+        ;
+
+        
+    
+    
+            marker_e3746b1c3822fdc95a88c94d439d60bc.bindTooltip(
+                `<div>
+                     RP House BOGOR by KOPI KAMU (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e3746b1c3822fdc95a88c94d439d60bc.setIcon(icon_f7e3ec0fff4d19031f5b53bfa084bafc);
+            
+    
+            var marker_f3c7c580b73bcca37b14b48e471c8667 = L.marker(
+                [-6.6075948, 106.7948644],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_435d1346b5249125e5d218b0b85b58f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_170d8fe7f08ab4024ded2cb43c7fbca6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_26f908520e1aa9ee5da7787594b856c3 = $(`<div id="html_26f908520e1aa9ee5da7787594b856c3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>High & Dry Coffee Company</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 1-25.000     </div>     </div>`)[0];
+                popup_170d8fe7f08ab4024ded2cb43c7fbca6.setContent(html_26f908520e1aa9ee5da7787594b856c3);
+            
+        
+
+        marker_f3c7c580b73bcca37b14b48e471c8667.bindPopup(popup_170d8fe7f08ab4024ded2cb43c7fbca6)
+        ;
+
+        
+    
+    
+            marker_f3c7c580b73bcca37b14b48e471c8667.bindTooltip(
+                `<div>
+                     High & Dry Coffee Company (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f3c7c580b73bcca37b14b48e471c8667.setIcon(icon_435d1346b5249125e5d218b0b85b58f5);
+            
+    
+            var marker_03eb3b95d49a7915270493d549abebfd = L.marker(
+                [-6.5698506, 106.8000277],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_2594e9e43e83afcf51a883e9a8d71380 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_27301209543257df4244d9bbf1aa902e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e1e78979187565ae6bf526a92be34ff7 = $(`<div id="html_e1e78979187565ae6bf526a92be34ff7" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>BUITENS</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_27301209543257df4244d9bbf1aa902e.setContent(html_e1e78979187565ae6bf526a92be34ff7);
+            
+        
+
+        marker_03eb3b95d49a7915270493d549abebfd.bindPopup(popup_27301209543257df4244d9bbf1aa902e)
+        ;
+
+        
+    
+    
+            marker_03eb3b95d49a7915270493d549abebfd.bindTooltip(
+                `<div>
+                     BUITENS (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_03eb3b95d49a7915270493d549abebfd.setIcon(icon_2594e9e43e83afcf51a883e9a8d71380);
+            
+    
+            var marker_32b35a61ac84c6bf448afeddb45e68e9 = L.marker(
+                [-6.6099558, 106.7924786],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_265bc6e510f89efc270e9ea99396ff81 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_936295fafb7ba77587df4f892ebf31f3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e7c4fb7871e3094db67fc49315037ec2 = $(`<div id="html_e7c4fb7871e3094db67fc49315037ec2" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Point Coffee</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_936295fafb7ba77587df4f892ebf31f3.setContent(html_e7c4fb7871e3094db67fc49315037ec2);
+            
+        
+
+        marker_32b35a61ac84c6bf448afeddb45e68e9.bindPopup(popup_936295fafb7ba77587df4f892ebf31f3)
+        ;
+
+        
+    
+    
+            marker_32b35a61ac84c6bf448afeddb45e68e9.bindTooltip(
+                `<div>
+                     Point Coffee (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_32b35a61ac84c6bf448afeddb45e68e9.setIcon(icon_265bc6e510f89efc270e9ea99396ff81);
+            
+    
+            var marker_c18161888a50219006ef9cef2be8f563 = L.marker(
+                [-6.6092842, 106.8169335],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3d62a97748774da3590aea6300a68d4b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_58ad02cbe173ddf05e0db1ae760fc168 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_037eee1a6a354ba0217baeae5fd1c74a = $(`<div id="html_037eee1a6a354ba0217baeae5fd1c74a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Popolo Coffee Mini</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.7 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_58ad02cbe173ddf05e0db1ae760fc168.setContent(html_037eee1a6a354ba0217baeae5fd1c74a);
+            
+        
+
+        marker_c18161888a50219006ef9cef2be8f563.bindPopup(popup_58ad02cbe173ddf05e0db1ae760fc168)
+        ;
+
+        
+    
+    
+            marker_c18161888a50219006ef9cef2be8f563.bindTooltip(
+                `<div>
+                     Popolo Coffee Mini (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c18161888a50219006ef9cef2be8f563.setIcon(icon_3d62a97748774da3590aea6300a68d4b);
+            
+    
+            var marker_7a832870975ff3625ca89e5bec6736b2 = L.marker(
+                [-6.5756508, 106.8381015],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5aca559951b48a8a93d4a86b61389d95 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_24a8de798259665eff41c0613c7c4f0f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a3e8b3b2e7e5f6b98285bab3e8c31b7a = $(`<div id="html_a3e8b3b2e7e5f6b98285bab3e8c31b7a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Point Coffee</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_24a8de798259665eff41c0613c7c4f0f.setContent(html_a3e8b3b2e7e5f6b98285bab3e8c31b7a);
+            
+        
+
+        marker_7a832870975ff3625ca89e5bec6736b2.bindPopup(popup_24a8de798259665eff41c0613c7c4f0f)
+        ;
+
+        
+    
+    
+            marker_7a832870975ff3625ca89e5bec6736b2.bindTooltip(
+                `<div>
+                     Point Coffee (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7a832870975ff3625ca89e5bec6736b2.setIcon(icon_5aca559951b48a8a93d4a86b61389d95);
+            
+    
+            var marker_3ff7a34af2ad2be6ddc55713d4871889 = L.marker(
+                [-6.5661295, 106.7841432],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3ca4f38d6bd2c849c4f984e2e5b23eaa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb449298fffb571d27114b5ac469a183 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ee55131bbd1be857c6c96140b05a9b37 = $(`<div id="html_ee55131bbd1be857c6c96140b05a9b37" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>AR Carwash & KumenAnti Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_bb449298fffb571d27114b5ac469a183.setContent(html_ee55131bbd1be857c6c96140b05a9b37);
+            
+        
+
+        marker_3ff7a34af2ad2be6ddc55713d4871889.bindPopup(popup_bb449298fffb571d27114b5ac469a183)
+        ;
+
+        
+    
+    
+            marker_3ff7a34af2ad2be6ddc55713d4871889.bindTooltip(
+                `<div>
+                     AR Carwash & KumenAnti Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3ff7a34af2ad2be6ddc55713d4871889.setIcon(icon_3ca4f38d6bd2c849c4f984e2e5b23eaa);
+            
+    
+            var marker_eac5e6c687a6fa728a4c7d775632f501 = L.marker(
+                [-6.623332, 106.8119008],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_b2ab9dab464dffafa761016dd9a3574d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_70c9ec76a3fca1ab57e95d30c777a1b1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f28eae3e90a5ce809849ca7ba95b2304 = $(`<div id="html_f28eae3e90a5ce809849ca7ba95b2304" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Cinta Lagi Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_70c9ec76a3fca1ab57e95d30c777a1b1.setContent(html_f28eae3e90a5ce809849ca7ba95b2304);
+            
+        
+
+        marker_eac5e6c687a6fa728a4c7d775632f501.bindPopup(popup_70c9ec76a3fca1ab57e95d30c777a1b1)
+        ;
+
+        
+    
+    
+            marker_eac5e6c687a6fa728a4c7d775632f501.bindTooltip(
+                `<div>
+                     Cinta Lagi Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eac5e6c687a6fa728a4c7d775632f501.setIcon(icon_b2ab9dab464dffafa761016dd9a3574d);
+            
+    
+            var marker_694642332ad507c334c2d88b073eb68e = L.marker(
+                [-6.5702285, 106.7999783],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_b54ad35a7136e8518b30629d623d9465 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6f3934b53b634fdd4be9c7839951d5e2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e9cddd19cd21af7dd5c92fd1f35f52b4 = $(`<div id="html_e9cddd19cd21af7dd5c92fd1f35f52b4" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>UD. Djaya Coffee House - Puter</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_6f3934b53b634fdd4be9c7839951d5e2.setContent(html_e9cddd19cd21af7dd5c92fd1f35f52b4);
+            
+        
+
+        marker_694642332ad507c334c2d88b073eb68e.bindPopup(popup_6f3934b53b634fdd4be9c7839951d5e2)
+        ;
+
+        
+    
+    
+            marker_694642332ad507c334c2d88b073eb68e.bindTooltip(
+                `<div>
+                     UD. Djaya Coffee House - Puter (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_694642332ad507c334c2d88b073eb68e.setIcon(icon_b54ad35a7136e8518b30629d623d9465);
+            
+    
+            var marker_d8538af08c463d69f6211f689f9c6e3d = L.marker(
+                [-6.5611108, 106.7494972],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_c9081af1e33216b80c752ce8059e8896 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_56b5160a11879d782e4b35e000ac131f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_269406332436c7513ccfa00c81005ae7 = $(`<div id="html_269406332436c7513ccfa00c81005ae7" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Genus Coffee & Boutique</h4>         <b>Tipe:</b> Cluster 3: Murah Top Rated<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_56b5160a11879d782e4b35e000ac131f.setContent(html_269406332436c7513ccfa00c81005ae7);
+            
+        
+
+        marker_d8538af08c463d69f6211f689f9c6e3d.bindPopup(popup_56b5160a11879d782e4b35e000ac131f)
+        ;
+
+        
+    
+    
+            marker_d8538af08c463d69f6211f689f9c6e3d.bindTooltip(
+                `<div>
+                     Genus Coffee & Boutique (Cluster 3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d8538af08c463d69f6211f689f9c6e3d.setIcon(icon_c9081af1e33216b80c752ce8059e8896);
+            
+    
+            var marker_72733e2ce73fee262301b5a9dc76280a = L.marker(
+                [-6.5698722, 106.8118357],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_6ae240302c6dffb8a61cf56ce192de56 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6e08f980ab08fd1b3c34d839ef979ff2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ec8dd98bca68a4f2457ed7ea4bd9f0ab = $(`<div id="html_ec8dd98bca68a4f2457ed7ea4bd9f0ab" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>1996 Coffee & Talk</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> nan     </div>     </div>`)[0];
+                popup_6e08f980ab08fd1b3c34d839ef979ff2.setContent(html_ec8dd98bca68a4f2457ed7ea4bd9f0ab);
+            
+        
+
+        marker_72733e2ce73fee262301b5a9dc76280a.bindPopup(popup_6e08f980ab08fd1b3c34d839ef979ff2)
+        ;
+
+        
+    
+    
+            marker_72733e2ce73fee262301b5a9dc76280a.bindTooltip(
+                `<div>
+                     1996 Coffee & Talk (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_72733e2ce73fee262301b5a9dc76280a.setIcon(icon_6ae240302c6dffb8a61cf56ce192de56);
+            
+    
+            var marker_0b563919e779e02ffb1f362569e557a5 = L.marker(
+                [-6.5963156, 106.806075],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_7ea22784f09b77dd99d74beecac77a5f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_74003957c4dd97f15c9d73bb1c2551f8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3f9412751eaa02e16ca2e3ac6bbee556 = $(`<div id="html_3f9412751eaa02e16ca2e3ac6bbee556" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Lili seduh saji</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_74003957c4dd97f15c9d73bb1c2551f8.setContent(html_3f9412751eaa02e16ca2e3ac6bbee556);
+            
+        
+
+        marker_0b563919e779e02ffb1f362569e557a5.bindPopup(popup_74003957c4dd97f15c9d73bb1c2551f8)
+        ;
+
+        
+    
+    
+            marker_0b563919e779e02ffb1f362569e557a5.bindTooltip(
+                `<div>
+                     Lili seduh saji (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0b563919e779e02ffb1f362569e557a5.setIcon(icon_7ea22784f09b77dd99d74beecac77a5f);
+            
+    
+            var marker_cce4c503ce6572ecbcde8cabdf15100b = L.marker(
+                [-6.5818811, 106.7969521],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_e440cd2aabee709309bded5227500bc1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e9317d7127d7526698db1e642256e8d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_494687171ddb207af7797644ba3eba1c = $(`<div id="html_494687171ddb207af7797644ba3eba1c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Kenangan - Ruko Sudirman Bogor</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_8e9317d7127d7526698db1e642256e8d.setContent(html_494687171ddb207af7797644ba3eba1c);
+            
+        
+
+        marker_cce4c503ce6572ecbcde8cabdf15100b.bindPopup(popup_8e9317d7127d7526698db1e642256e8d)
+        ;
+
+        
+    
+    
+            marker_cce4c503ce6572ecbcde8cabdf15100b.bindTooltip(
+                `<div>
+                     Kopi Kenangan - Ruko Sudirman Bogor (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cce4c503ce6572ecbcde8cabdf15100b.setIcon(icon_e440cd2aabee709309bded5227500bc1);
+            
+    
+            var marker_492a15c62c2f4bb93d7f137a4f37c604 = L.marker(
+                [-6.564085, 106.7886793],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_cd5d9da0ebe6d018a6bac91ab6b3dc14 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c13f2f08a8ee1b22d3a15f74bc77c63c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_04894134c31694145f7600c7c44b82dc = $(`<div id="html_04894134c31694145f7600c7c44b82dc" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>UD. Djaya Coffee House - Cimanggu</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_c13f2f08a8ee1b22d3a15f74bc77c63c.setContent(html_04894134c31694145f7600c7c44b82dc);
+            
+        
+
+        marker_492a15c62c2f4bb93d7f137a4f37c604.bindPopup(popup_c13f2f08a8ee1b22d3a15f74bc77c63c)
+        ;
+
+        
+    
+    
+            marker_492a15c62c2f4bb93d7f137a4f37c604.bindTooltip(
+                `<div>
+                     UD. Djaya Coffee House - Cimanggu (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_492a15c62c2f4bb93d7f137a4f37c604.setIcon(icon_cd5d9da0ebe6d018a6bac91ab6b3dc14);
+            
+    
+            var marker_b00682d96d322ca275e87145b6ab4d37 = L.marker(
+                [-6.572731, 106.8029708],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_5be6ec503b04e3bec42e9f6b6c4c527f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9482da4fdb2fed5320dd50514382d785 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_22bc6a121b92f589a67818c5de87af20 = $(`<div id="html_22bc6a121b92f589a67818c5de87af20" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>DARI BHUMI</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.6 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_9482da4fdb2fed5320dd50514382d785.setContent(html_22bc6a121b92f589a67818c5de87af20);
+            
+        
+
+        marker_b00682d96d322ca275e87145b6ab4d37.bindPopup(popup_9482da4fdb2fed5320dd50514382d785)
+        ;
+
+        
+    
+    
+            marker_b00682d96d322ca275e87145b6ab4d37.bindTooltip(
+                `<div>
+                     DARI BHUMI (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b00682d96d322ca275e87145b6ab4d37.setIcon(icon_5be6ec503b04e3bec42e9f6b6c4c527f);
+            
+    
+            var marker_cccb8e8de99593c80d8a4331c0f149c3 = L.marker(
+                [-6.6224367, 106.8171173],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_cfcab8902081a422b735967d3ae0e466 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d739788d4e8204de409dc889b60e7b6b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7e5f046add7a420b871b927a4534de3c = $(`<div id="html_7e5f046add7a420b871b927a4534de3c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Eiger Coffee</h4>         <b>Tipe:</b> Cluster 0: Premium Pusat Kota<br>         <b>Rating:</b> 4.5 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_d739788d4e8204de409dc889b60e7b6b.setContent(html_7e5f046add7a420b871b927a4534de3c);
+            
+        
+
+        marker_cccb8e8de99593c80d8a4331c0f149c3.bindPopup(popup_d739788d4e8204de409dc889b60e7b6b)
+        ;
+
+        
+    
+    
+            marker_cccb8e8de99593c80d8a4331c0f149c3.bindTooltip(
+                `<div>
+                     Eiger Coffee (Cluster 0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cccb8e8de99593c80d8a4331c0f149c3.setIcon(icon_cfcab8902081a422b735967d3ae0e466);
+            
+    
+            var marker_ba7670b22ea0bc6ee874574fde3cc534 = L.marker(
+                [-6.5677224, 106.8022075],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_3fd1b6d93e0b67bd74fd2a4e04b0fbab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_80c71ab0e89946bd169ba7162a03185b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eaf0f8e72e9f217ab84b8781b1393059 = $(`<div id="html_eaf0f8e72e9f217ab84b8781b1393059" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Kopi Kebun Coffee Crafter</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_80c71ab0e89946bd169ba7162a03185b.setContent(html_eaf0f8e72e9f217ab84b8781b1393059);
+            
+        
+
+        marker_ba7670b22ea0bc6ee874574fde3cc534.bindPopup(popup_80c71ab0e89946bd169ba7162a03185b)
+        ;
+
+        
+    
+    
+            marker_ba7670b22ea0bc6ee874574fde3cc534.bindTooltip(
+                `<div>
+                     Kopi Kebun Coffee Crafter (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ba7670b22ea0bc6ee874574fde3cc534.setIcon(icon_3fd1b6d93e0b67bd74fd2a4e04b0fbab);
+            
+    
+            var marker_56ea7abcd1cfd6edc7264227b8645d6c = L.marker(
+                [-6.6098269, 106.8044633],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_1424cb576c6c05a5b86d8f79eea1e385 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e32e263c216b15f02aa935a73d7c9ac = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_523d17b4bf532ea16f5f31f0e5e07f19 = $(`<div id="html_523d17b4bf532ea16f5f31f0e5e07f19" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Cafe de Aut</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.9 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_8e32e263c216b15f02aa935a73d7c9ac.setContent(html_523d17b4bf532ea16f5f31f0e5e07f19);
+            
+        
+
+        marker_56ea7abcd1cfd6edc7264227b8645d6c.bindPopup(popup_8e32e263c216b15f02aa935a73d7c9ac)
+        ;
+
+        
+    
+    
+            marker_56ea7abcd1cfd6edc7264227b8645d6c.bindTooltip(
+                `<div>
+                     Cafe de Aut (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_56ea7abcd1cfd6edc7264227b8645d6c.setIcon(icon_1424cb576c6c05a5b86d8f79eea1e385);
+            
+    
+            var marker_42ebcab49cc74a44e2e94dc00be97f0c = L.marker(
+                [-6.6229122, 106.8249575],
+                {
+}
+            ).addTo(map_c2bd037c9aa8e3456d2b63cca953ded6);
+        
+    
+            var icon_8f243eee53ba2b48b883c2cff54de77d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "coffee",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dacc8d4db8b4f5668d248f1ca72006a3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_083d717ea595ecdfd9c94e1eca792f90 = $(`<div id="html_083d717ea595ecdfd9c94e1eca792f90" style="width: 100.0%; height: 100.0%;">     <div style="font-family: sans-serif; width: 200px;">         <h4>Koffie By Sarah (KBS)</h4>         <b>Tipe:</b> Cluster 1: Viral Suburban<br>         <b>Rating:</b> 4.8 ⭐<br>         <b>Harga:</b> Rp 25-50K     </div>     </div>`)[0];
+                popup_dacc8d4db8b4f5668d248f1ca72006a3.setContent(html_083d717ea595ecdfd9c94e1eca792f90);
+            
+        
+
+        marker_42ebcab49cc74a44e2e94dc00be97f0c.bindPopup(popup_dacc8d4db8b4f5668d248f1ca72006a3)
+        ;
+
+        
+    
+    
+            marker_42ebcab49cc74a44e2e94dc00be97f0c.bindTooltip(
+                `<div>
+                     Koffie By Sarah (KBS) (Cluster 1)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_42ebcab49cc74a44e2e94dc00be97f0c.setIcon(icon_8f243eee53ba2b48b883c2cff54de77d);
+            
+</script>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analisis Coffee Shop Bogor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div>
+            <h1>☕ Bogor Coffee Map</h1>
+            <span class="subtitle">Spatial Programming Final Project</span>
+        </div>
+
+        <div class="card">
+            <h3>📖 Tentang Peta</h3>
+            <p>
+                Peta ini menampilkan hasil klasterisasi 100 coffee shop di Bogor menggunakan algoritma <b>K-Means</b>.
+                Data dikelompokkan berdasarkan Rating, Harga, dan Lokasi.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Latar Belakang Pembuatan Peta</h3>
+            <p>
+                Masalah yang diangkat adalah sulitnya menavigasi ratusan opsi coffee shop 
+                di Bogor. Peta konvensional hanya menunjukkan lokasi, tapi tidak memberi 
+                tahu 'karakter' tempat tersebut apakah ini tempat murah untuk mahasiswa, 
+                atau tempat eksklusif untuk rapat? Oleh karena itu, diperlukan analisis 
+                spasial berbasis data.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🏷️ Legenda Cluster</h3>
+            <div class="legend-item">
+                <span class="dot" style="background-color: red;"></span>
+                <b>Cluster 0:</b> Premium Pusat Kota
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background-color: blue;"></span>
+                <b>Cluster 1:</b> Viral Suburban
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background-color: green;"></span>
+                <b>Cluster 2:</b> Hidden Gems
+            </div>
+            <div class="legend-item">
+                <span class="dot" style="background-color: purple;"></span>
+                <b>Cluster 3:</b> Murah Top Rated
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💡 Insight Bisnis</h3>
+            <ul>
+                <li>Area Kebun Raya didominasi segmen Premium.</li>
+                <li>Mahasiswa disarankan mencari marker Ungu (Murah & Bagus).</li>
+                <li>Kafe Viral (Biru) tersebar di pinggiran kota.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Anggota Kelompok</h3>
+            <ul>
+                <li>Muhammad Anjas Prakoso 23/516898/TK/56834</li>
+                <li>Abraham Garnet Simatupang 23/520413/TK/57373</li>
+                <li>Arya Putra Setianto 23/521212/TK/57490</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <iframe src="peta_sebaran_clean.html" title="Peta Interaktif"></iframe>
+    </div>
+
+</body>
+</html>
